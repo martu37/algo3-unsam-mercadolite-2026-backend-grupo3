@@ -1,1 +1,2 @@
-rootProject.name = "proyecto-base-tp"
+rootProject.name = "tp-mercadolite-2026-gr-3"
+a
