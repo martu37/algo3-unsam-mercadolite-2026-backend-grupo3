@@ -1,5 +1,7 @@
 package ar.edu.unsam.algo3.domain
 
+import org.uqbar.biblioteca.domain.BusinessException
+
 enum class CarrierStatus { ACTIVE, INACTIVE }
 
 class Carrier(
@@ -14,7 +16,7 @@ class Carrier(
             throw BusinessException("El nombre no puede estar vacío")
         }
         if (!PHONE_REGEX.matches(phone)) {
-            throw BusinessException("Enter a valid phone number")
+            throw BusinessException("Ingrese un número de teléfono válido")
         }
         if(coverage.isBlank()) {
             throw BusinessException("La cobertura no puede estar vacía")
