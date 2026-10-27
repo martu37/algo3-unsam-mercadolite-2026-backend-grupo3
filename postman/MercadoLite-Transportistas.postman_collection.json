@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "MercadoLite - Transportistas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:9000" }],
+  "item": [
+    {
+      "name": "Listar transportistas",
+      "request": { "method": "GET", "url": "{{baseUrl}}/transportistas" }
+    },
+    {
+      "name": "Buscar transportista por id",
+      "request": { "method": "GET", "url": "{{baseUrl}}/transportistas/1" }
+    },
+    {
+      "name": "Buscar transportista inexistente (404)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/transportistas/99" }
+    },
+    {
+      "name": "Estados de transportista",
+      "request": { "method": "GET", "url": "{{baseUrl}}/transportistas/estados" }
+    },
+    {
+      "name": "Crear transportista",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/transportistas",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Vía Cargo\",\n  \"phone\": \"011-5555-1234\",\n  \"coverage\": \"Nacional\",\n  \"status\": \"ACTIVE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Crear con nombre repetido (400)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/transportistas",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"oca\",\n  \"phone\": \"011-5555-1234\",\n  \"coverage\": \"Nacional\",\n  \"status\": \"ACTIVE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Crear con teléfono inválido (400)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/transportistas",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Nuevo\",\n  \"phone\": \"abc\",\n  \"coverage\": \"Nacional\",\n  \"status\": \"ACTIVE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Actualizar transportista",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/transportistas/5",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Cruz del Sur\",\n  \"phone\": \"0810-222-2789\",\n  \"coverage\": \"Patagonia\",\n  \"status\": \"ACTIVE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Eliminar transportista",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/transportistas/5" }
+    }
+  ]
+}
