@@ -1,0 +1,16 @@
+package ar.edu.unsam.algo3.dto
+
+import ar.edu.unsam.algo3.domain.Carrier
+import ar.edu.unsam.algo3.domain.Shipment
+import java.time.LocalDate
+
+data class ShipmentDTO(
+    val id: String,
+    val client: String,
+    val destination: String,
+    val status: String,
+    val carrierName: String?,
+    val arrivalDate: LocalDate?,
+)
+
+fun Shipment.toDTO() = ShipmentDTO(id = id, client = client, destination = destination, status = status, carrierName = carrier?.name, arrivalDate = arrivalDate)
