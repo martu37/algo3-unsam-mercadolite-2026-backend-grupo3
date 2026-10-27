@@ -2,7 +2,7 @@ package ar.edu.unsam.algo3.domain
 
 import org.uqbar.biblioteca.domain.BusinessException
 
-enum class CarrierStatus { ACTIVE, INACTIVE }
+enum class CarrierStatus(val description: String) { ACTIVE("Activo"), INACTIVE("Inactivo") }
 
 class Carrier(
     var id: Int = 0,

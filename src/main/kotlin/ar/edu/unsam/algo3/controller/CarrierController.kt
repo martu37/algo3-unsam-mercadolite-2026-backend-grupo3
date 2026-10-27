@@ -1,6 +1,11 @@
 package ar.edu.unsam.algo3.controller
 
 import ar.edu.unsam.algo3.domain.Carrier
+import ar.edu.unsam.algo3.domain.CarrierStatus
+import ar.edu.unsam.algo3.dto.CarrierDTO
+import ar.edu.unsam.algo3.dto.EstadoDTO
+import ar.edu.unsam.algo3.dto.toCarrier
+import ar.edu.unsam.algo3.dto.toDTO
 import ar.edu.unsam.algo3.repository.CarrierRepository
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
@@ -20,14 +25,15 @@ import org.uqbar.biblioteca.domain.NotFoundException
 class CarrierController(private val carrierRepository: CarrierRepository) {
 
     @GetMapping("/transportistas")
-    fun getCarriers(): List<Carrier> {
-        return this.carrierRepository.search()
+    fun getCarriers(): List<CarrierDTO> {
+        return carrierRepository.search().map {it.toDTO()}
     }
 
     @GetMapping("/transportistas/{id}")
-    fun getCarrierById(@PathVariable id: Int): Carrier {
-        return carrierRepository.findById(id)
+    fun getCarrierById(@PathVariable id: Int): CarrierDTO {
+        val carrier = carrierRepository.findById(id)
             ?: throw NotFoundException("El transportista $id no existe")
+        return carrier.toDTO()
     }
 
     @DeleteMapping("/transportistas/{id}")
@@ -36,19 +42,25 @@ class CarrierController(private val carrierRepository: CarrierRepository) {
         return ResponseEntity.ok("""{"message":"ok"}""")
     }
 
+    @GetMapping("/transportistas/estados")
+    fun getCarrierStatuses(): List<EstadoDTO> =
+        CarrierStatus.entries.map { it.toDTO() }
+
     @PostMapping("/transportistas")
     @ResponseStatus(HttpStatus.CREATED)
-    fun createCarrier(@RequestBody carrier: Carrier): Carrier  {
+    fun createCarrier(@RequestBody carrierDTO: CarrierDTO): CarrierDTO  {
+        val carrier = carrierDTO.toCarrier()
         carrier.id = 0
-        return carrierRepository.save(carrier)
+        return carrierRepository.save(carrier).toDTO()
     }
 
     @PutMapping("/transportistas/{id}")
     fun updateCarrier(
         @PathVariable id: String,
-        @RequestBody carrier: Carrier
+        @RequestBody carrierDTO: CarrierDTO
     ): ResponseEntity<String> {
         val existingCarrier = getCarrier(id)
+        val carrier = carrierDTO.toCarrier()
         carrier.id = existingCarrier.id
         carrierRepository.save(carrier)
         return ResponseEntity.ok("""{"message":"ok"}""")
