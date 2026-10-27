@@ -1,9 +1,15 @@
 package ar.edu.unsam.algo3.repository
 
+import ar.edu.unsam.algo3.domain.Carrier
+import ar.edu.unsam.algo3.domain.Shipment
+import org.springframework.stereotype.Repository
+import java.time.LocalDate
+
+@Repository
 class ShipmentRepository {
     private val shipments = mutableListOf<Shipment>()
 
-    fun addShipment(id: String, client: String, destination: String, status: String,carrier:Carrier,dateArrived:LocalDate) {
+    fun addShipment(id: String, client: String, destination: String, status: String, carrier: Carrier, dateArrived: LocalDate) {
         this.setShipment(Shipment(id, client, destination, status, carrier, dateArrived))
     }
 
@@ -11,9 +17,9 @@ class ShipmentRepository {
         shipment.validate()
         val index = this.shipments.indexOfFirst { shipment.id == it.id }
         if (index >= 0) {
-            this.shipments[index] = libro
+            this.shipments[index] = shipment
         } else {
-            this.shipments.add(libro)
+            this.shipments.add(shipment)
         }
     }
 
@@ -37,5 +43,5 @@ class ShipmentRepository {
 
     fun searchById (substring: String): List<Shipment> = this.shipments.filter { it.id.lowercase().contains(substring.lowercase()) }
 
-    fun searchByClient (substring: String): List<Shipment> = this.shipment.filter { it.client.lowercase().contains(substring.lowercase()) }
+    fun searchByClient (substring: String): List<Shipment> = this.shipments.filter { it.client.lowercase().contains(substring.lowercase()) }
 }
