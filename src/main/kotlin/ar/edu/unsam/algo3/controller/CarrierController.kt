@@ -9,6 +9,7 @@ import ar.edu.unsam.algo3.dto.toDTO
 import ar.edu.unsam.algo3.repository.CarrierRepository
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
+import org.springframework.web.bind.annotation.CrossOrigin
 import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
@@ -22,6 +23,7 @@ import org.uqbar.biblioteca.domain.NotFoundException
 
 
 @RestController
+@CrossOrigin(origins = ["http://localhost:5173"])
 class CarrierController(private val carrierRepository: CarrierRepository) {
 
     @GetMapping("/transportistas")
@@ -58,12 +60,11 @@ class CarrierController(private val carrierRepository: CarrierRepository) {
     fun updateCarrier(
         @PathVariable id: String,
         @RequestBody carrierDTO: CarrierDTO
-    ): ResponseEntity<String> {
+    ): CarrierDTO {
         val existingCarrier = getCarrier(id)
         val carrier = carrierDTO.toCarrier()
         carrier.id = existingCarrier.id
-        carrierRepository.save(carrier)
-        return ResponseEntity.ok("""{"message":"ok"}""")
+        return carrierRepository.save(carrier).toDTO()
     }
 
     private fun getCarrier(id: String): Carrier {
