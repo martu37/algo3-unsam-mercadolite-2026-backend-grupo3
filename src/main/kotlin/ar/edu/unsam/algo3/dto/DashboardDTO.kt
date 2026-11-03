@@ -14,29 +14,29 @@ class DashboardDTO{
 
 class DelayedShipmentDTO {
     var trackingNumber = ""
-    var client = ""
-    var destination = ""
+    var customer = ""
+    var city = ""
     var daysDelayed = 0L
 }
 
 class UpcomingDeliveryDTO{
     var trackingNumber = ""
-    var client = ""
-    var destination = ""
-    var arrivalDate: LocalDate = LocalDate.now()
+    var customer = ""
+    var city = ""
+    var estimatedDate: LocalDate = LocalDate.now()
 }
 
 fun Shipment.toDelayedDTO(today: LocalDate): DelayedShipmentDTO = DelayedShipmentDTO().also {
     it.trackingNumber = this.trackingNumber
-    it.client = this.client
-    it.destination = this.destination
+    it.customer = this.client
+    it.city = this.destination
     it.daysDelayed = this.daysDelayed(today)
 }
 
 fun Shipment.toUpcomingDTO(): UpcomingDeliveryDTO = UpcomingDeliveryDTO().also {
     it.trackingNumber = this.trackingNumber
-    it.client = this.client
-    it.destination = this.destination
-    it.arrivalDate = this.arrivalDate
+    it.customer = this.client
+    it.city = this.destination
+    it.estimatedDate = this.arrivalDate
 }
 

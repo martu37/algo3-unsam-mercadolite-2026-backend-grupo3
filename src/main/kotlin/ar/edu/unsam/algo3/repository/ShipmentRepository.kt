@@ -8,9 +8,14 @@ import java.time.LocalDate
 @Repository
 class ShipmentRepository {
     private val shipments = mutableListOf<Shipment>()
+    private val lock = Any()
 
     fun addShipment(client: String, destination: String, carrier: Carrier, dateArrived: LocalDate) {
         this.setShipment(Shipment(client, destination, carrier, dateArrived))
+    }
+
+    fun allInstances(): List<Shipment> = synchronized(lock){
+        shipments.toList()
     }
 
     fun setShipment(shipment: Shipment) {
