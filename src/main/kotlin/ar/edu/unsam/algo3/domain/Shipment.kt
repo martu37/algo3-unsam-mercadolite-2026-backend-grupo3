@@ -1,14 +1,15 @@
 package ar.edu.unsam.algo3.domain
 
+import ar.edu.unsam.algo3.repository.Identifiable
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
 import org.uqbar.biblioteca.domain.BusinessException
 import java.time.LocalDate
 
 class Shipment(
-    val id: String = "", val client: String="", var destination: String="",var status: String="", var carrier:Carrier?=null, var arrivalDate: LocalDate? = null
-){
-    fun validate() { //refactorizar
+    override var id: String = "", val client: String="", var destination: String="", var status: String="", var carrier:Carrier?=null, var arrivalDate: LocalDate? = null
+): Identifiable<String>{
+    override fun validate() {
         if (id.isBlank()){
             throw BusinessException("El N° de envio no debe ser vacio")
         }
