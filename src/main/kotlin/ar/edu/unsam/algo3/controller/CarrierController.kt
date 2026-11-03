@@ -53,7 +53,9 @@ class CarrierController(private val carrierRepository: CarrierRepository) {
     fun createCarrier(@RequestBody carrierDTO: CarrierDTO): CarrierDTO  {
         val carrier = carrierDTO.toCarrier()
         carrier.id = 0
-        return carrierRepository.save(carrier).toDTO()
+        validateUniqueName(carrier)
+        carrierRepository.add(carrier)
+        return carrier.toDTO()
     }
 
     @PutMapping("/transportistas/{id}")
@@ -64,7 +66,15 @@ class CarrierController(private val carrierRepository: CarrierRepository) {
         val existingCarrier = getCarrier(id)
         val carrier = carrierDTO.toCarrier()
         carrier.id = existingCarrier.id
-        return carrierRepository.save(carrier).toDTO()
+        validateUniqueName(carrier)
+        carrierRepository.add(carrier)
+        return carrier.toDTO()
+    }
+
+    private fun validateUniqueName(carrier: Carrier) {
+        if (carrierRepository.existsByName(carrier.name, carrier.id)) {
+            throw BusinessException("Ya existe un transportista con el nombre ${carrier.name.trim()}")
+        }
     }
 
     private fun getCarrier(id: String): Carrier {

@@ -6,47 +6,25 @@ import org.uqbar.biblioteca.domain.BusinessException
 import org.uqbar.biblioteca.domain.NotFoundException
 
 @Repository
-class CarrierRepository{
-    private val carriers = mutableListOf<Carrier>()
+class CarrierRepository: BaseRepository<Carrier, Int>() {
     private var nextId = 1
 
-    fun save(carrier: Carrier): Carrier {
-        carrier.validate()
-        validateUniqueName(carrier)
-        if(carrier.id == 0){
-            carrier.id = nextId++
-            carriers.add(carrier)
-        }else {
-            val index = carriers.indexOfFirst { it.id == carrier.id }
-            if (index < 0) {
-                throw NotFoundException("El transportista ${carrier.id} no existe")
-            }
-            carriers[index] = carrier
+    override fun add(entity: Carrier) {
+        if (entity.id == 0) {
+            entity.id = nextId++
         }
-        return carrier
+        super.add(entity)
     }
 
-    private fun validateUniqueName(carrier: Carrier) {
-        val nameTaken = carriers.any {
-            it.id != carrier.id && it.name.trim().equals(carrier.name.trim(), ignoreCase = true)
-        }
-        if (nameTaken) {
-            throw BusinessException("Ya existe un transportista con el nombre ${carrier.name.trim()}")
+    fun existsByName(name: String, excludeId: Int): Boolean {
+        return entities.any {
+            it.id != excludeId && it.name.trim().equals(name.trim(), ignoreCase = true)
         }
     }
 
-
-    fun findById(id: Int): Carrier? = carriers.find {it.id == id}
-
-    fun deleteById(id: Int) {carriers.remove(findById(id) ?: throw NotFoundException("El transportista $id no existe"))}
-
-    fun search(text: String? = null): List <Carrier> =
-        if (text.isNullOrBlank()) {
-            carriers.toList()
+    override fun searchByName(text: String): List<Carrier> {
+        return entities.filter {
+            it.name.lowercase().contains(text.trim().lowercase())
         }
-        else {
-            carriers.filter {
-                it.name.lowercase().contains(text.trim().lowercase())
-            }
-        }
+    }
 }

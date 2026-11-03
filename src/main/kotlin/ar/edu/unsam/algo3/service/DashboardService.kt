@@ -4,6 +4,8 @@ import ar.edu.unsam.algo3.dto.DashboardDTO
 import ar.edu.unsam.algo3.repository.ShipmentRepository
 import org.springframework.stereotype.Service
 import java.time.LocalDate
+import ar.edu.unsam.algo3.dto.toDelayedDTO
+import ar.edu.unsam.algo3.dto.toUpcomingDTO
 
 @Service
 class DashboardService(
@@ -11,7 +13,7 @@ class DashboardService(
     ) {
     fun summary() : DashboardDTO {
         val today = LocalDate.now()
-        val shipments = shipmentRepository.allInstances()
+        val shipments = shipmentRepository.search()
         val inTransit = shipments.filter { it.isInTransit(today) }
         val delayed = shipments.filter { it.isDelayed(today) }
 
@@ -21,7 +23,7 @@ class DashboardService(
             dto.deliveredToday = shipments.count { it.wasDeliveredOn(today) }
             dto.delayed = delayed.size
             dto.delayedShipments = delayed
-                .sortByDescending { it.daysDelayed(today) }
+                .sortedByDescending { it.daysDelayed(today) }
                 .map { it.toDelayedDTO(today) }
             dto.upcomingDeliveries = inTransit
                 .sortedBy { it.arrivalDate }

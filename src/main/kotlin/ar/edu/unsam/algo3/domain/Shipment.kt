@@ -1,11 +1,12 @@
 package ar.edu.unsam.algo3.domain
 
+import ar.edu.unsam.algo3.repository.Identifiable
 import org.uqbar.biblioteca.domain.BusinessException
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
-class Shipment: Entity() {
-    var trackingNumber: String = ""
+class Shipment: Identifiable<String> {
+    override var id = ""
     var client: String=""
     var destination: String=""
     var carrier:Carrier?=null
@@ -37,9 +38,9 @@ class Shipment: Entity() {
         deliveredDate = date
     }
 
-    fun validate() {
-        if (trackingNumber.isBlank()){
-            throw BusinessException("El N° de seguimiento no debe ser vacio")
+    override fun validate() {
+        if (id.isBlank()){
+            throw BusinessException("El N° de envío no debe ser vacio")
         }
         if (client.isBlank()){
             throw BusinessException("Se necesita un nombre de cleinte")
