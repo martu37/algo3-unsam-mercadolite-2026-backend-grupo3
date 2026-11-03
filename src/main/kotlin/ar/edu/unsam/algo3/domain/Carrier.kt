@@ -1,17 +1,18 @@
 package ar.edu.unsam.algo3.domain
 
+import ar.edu.unsam.algo3.repository.Identifiable
 import org.uqbar.biblioteca.domain.BusinessException
 
 enum class CarrierStatus(val description: String) { ACTIVE("Activo"), INACTIVE("Inactivo") }
 
 class Carrier(
-    var id: Int = 0,
+    override var id: Int,
     var name: String = "",
     var phone: String = "",
     var coverage: String = "",
     var carrierStatus: CarrierStatus = CarrierStatus.ACTIVE
-){
-    fun validate(){
+): Identifiable<Int> {
+    override fun validate(){
         if(name.isBlank()) {
             throw BusinessException("El nombre no puede estar vacío")
         }
