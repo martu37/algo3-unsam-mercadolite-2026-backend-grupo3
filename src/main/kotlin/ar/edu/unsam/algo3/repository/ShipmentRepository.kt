@@ -6,42 +6,14 @@ import org.springframework.stereotype.Repository
 import java.time.LocalDate
 
 @Repository
-class ShipmentRepository {
-    private val shipments = mutableListOf<Shipment>()
+class ShipmentRepository: BaseRepository<Shipment, String>() {
+    override fun searchByName(text: String): List<Shipment> {
+        val clients = this.entities.filter { it.client.lowercase().contains(text.lowercase()) }
 
-    fun addShipment(id: String, client: String, destination: String, status: String, carrier: Carrier, dateArrived: LocalDate) {
-        this.setShipment(Shipment(id, client, destination, status, carrier, dateArrived))
-    }
-
-    fun setShipment(shipment: Shipment) {
-        shipment.validate()
-        val index = this.shipments.indexOfFirst { shipment.id == it.id }
-        if (index >= 0) {
-            this.shipments[index] = shipment
-        } else {
-            this.shipments.add(shipment)
+        return clients.ifEmpty {
+            searchById(text)
         }
     }
 
-    fun getShipment(id: String): Shipment? {
-        return this.shipments.find { it.id == id }
-    }
-
-    fun deleteShipment(id: String) {
-        this.shipments.removeIf { it.id == id }
-    }
-
-    fun searchShipment (substring: String?): List<Shipment> {
-        if (substring === null) return this.shipments
-
-        val resultsById = searchById(substring)
-
-        return resultsById.ifEmpty { 
-            searchByClient(substring) 
-        }
-    }
-
-    fun searchById (substring: String): List<Shipment> = this.shipments.filter { it.id.lowercase().contains(substring.lowercase()) }
-
-    fun searchByClient (substring: String): List<Shipment> = this.shipments.filter { it.client.lowercase().contains(substring.lowercase()) }
+    fun searchById (substring: String): List<Shipment> = this.entities.filter { it.id.lowercase().contains(substring.lowercase()) }
 }
