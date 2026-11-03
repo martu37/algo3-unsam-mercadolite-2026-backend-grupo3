@@ -13,4 +13,4 @@ data class ShipmentDTO(
     val arrivalDate: LocalDate?,
 )
 
-fun Shipment.toDTO() = ShipmentDTO(id = id, client = client, destination = destination, status = status, carrierName = carrier?.name, arrivalDate = arrivalDate)
+fun Shipment.toDTO() = ShipmentDTO(id = id, client = client, destination = destination, status = currentStatus(LocalDate.now()).description, carrierName = carrier?.name, arrivalDate = arrivalDate)
