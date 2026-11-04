@@ -1,11 +1,11 @@
 package ar.edu.unsam.algo3.repository
 
-interface Identifiable<ID> {
-    var id: ID
+interface Identifiable {
+    var id: Int
     fun validate()
 }
 
-abstract class BaseRepository<T : Identifiable<ID>, ID> {
+abstract class BaseRepository<T : Identifiable> {
     protected val entities: MutableList<T> = mutableListOf<T>()
 
     open fun add(entity: T){
@@ -22,11 +22,11 @@ abstract class BaseRepository<T : Identifiable<ID>, ID> {
         }
     }
 
-    fun findById(id: ID): T? {
+    fun findById(id: Int): T? {
         return this.entities.find { it.id == id }
     }
 
-    fun deleteById(id: ID) {
+    fun delete(id: Int) {
         this.entities.removeIf { it.id == id }
     }
 
