@@ -5,14 +5,14 @@ import org.uqbar.biblioteca.domain.BusinessException
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
-class Shipment: Identifiable {
-    override var id: Int = 0
+class Shipment(override var id: Int): Identifiable {
     var trackingNumber: String = ""
     var client: String=""
     var destination: String=""
     var carrier:Carrier?=null
     var arrivalDate: LocalDate = LocalDate.now()
     var deliveredDate: LocalDate? = null
+    var status: ShipmentStatus? = null
 
     fun isDelivered() = deliveredDate != null
 

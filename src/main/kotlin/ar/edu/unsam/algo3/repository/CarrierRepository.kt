@@ -22,7 +22,7 @@ class CarrierRepository: BaseRepository<Carrier>() {
         }
     }
 
-    override fun searchByName(text: String): List<Carrier> {
+    override fun filterMatches(text: String): List<Carrier> {
         return entities.filter {
             it.name.lowercase().contains(text.trim().lowercase())
         }
