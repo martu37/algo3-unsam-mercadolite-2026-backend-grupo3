@@ -19,22 +19,22 @@ class ShipmentController(private val shipmentRepository: ShipmentRepository){
 
     @GetMapping("/envios")
     fun getShipments(@RequestParam(value = "searchParam", required = false) searchParam: String?): List<ShipmentDTO> {
-        return this.shipmentRepository.searchShipment(searchParam).map { it.toDTO() }
+        return this.shipmentRepository.search(searchParam).map { it.toDTO() }
     }
 
     @GetMapping("/envios/{id}")
-    fun getShipmentById(@PathVariable id:String): ShipmentDTO {
+    fun getShipmentById(@PathVariable id:Int): ShipmentDTO {
         return getShipment(id).toDTO()
     }
 
     @PostMapping("/envios")
     fun createShipment(@RequestBody shipment: Shipment): Shipment {
-        this.shipmentRepository.setShipment(shipment)
+        this.shipmentRepository.add(shipment)
         return shipment
     }
 
-    private fun getShipment(shipmentId: String): Shipment {
-        val shipment: Shipment? = this.shipmentRepository.getShipment(shipmentId)
+    private fun getShipment(shipmentId: Int): Shipment {
+        val shipment: Shipment? = this.shipmentRepository.findById(shipmentId)
         if (shipment == null) {
             throw NotFoundException("No existe el libro con el identificador $shipmentId")
         }
