@@ -33,4 +33,19 @@ class ShipmentRepository: BaseRepository<Shipment>() {
 
     fun countDeliveredOn(date: LocalDate): Int =
         entities.count { it.wasDeliveredOn(date) }
+
+    fun findPage(search: String?, status: ShipmentStatus?, today: LocalDate, offset: Int, limit: Int)
+        : List<Shipment> =
+        matching(search, status, today)
+            .sortedBy {it.arrivalDate }
+            .drop(offset)
+            .take(limit)
+
+    fun count(search: String?, status: ShipmentStatus?, today: LocalDate): Int =
+        matching(search, status, today).size
+
+    private fun matching(search: String?, status: ShipmentStatus?, today: LocalDate): List<Shipment> =
+        search(search).filter {status == null || it.currentStatus(today) == status }
+
+
 }

@@ -29,3 +29,9 @@ fun ShipmentInputDTO.toShipment(carrier: Carrier)= Shipment().also {
     it.carrier = carrier
     it.arrivalDate = this.arrivalDate
 }
+
+class ShipmentPageDTO(
+    val items: List<ShipmentDTO>,
+    val page: Int,
+    val totalPages: Int,
+)

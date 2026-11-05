@@ -1,7 +1,9 @@
 package ar.edu.unsam.algo3.controller
 
+import ar.edu.unsam.algo3.domain.ShipmentStatus
 import ar.edu.unsam.algo3.dto.ShipmentDTO
 import ar.edu.unsam.algo3.dto.ShipmentInputDTO
+import ar.edu.unsam.algo3.dto.ShipmentPageDTO
 import ar.edu.unsam.algo3.dto.toDTO
 import ar.edu.unsam.algo3.service.ShipmentService
 import org.springframework.http.HttpStatus
@@ -21,9 +23,16 @@ import org.springframework.web.bind.annotation.RestController
 class ShipmentController(private val shipmentService: ShipmentService) {
 
     @GetMapping("/envios")
-    fun getShipments(@RequestParam(required = false) searchParam: String?): List<ShipmentDTO> =
-        shipmentService.shipments(searchParam).map { it.toDTO() }
-
+    fun getShipments(
+        @RequestParam(defaultValue = "1") page: Int,
+        @RequestParam(defaultValue = "10") size: Int,
+        @RequestParam(required = false) searchParam: String?,
+        @RequestParam(required = false) status: ShipmentStatus?,
+    ) = ShipmentPageDTO(
+        items = shipmentService.page(searchParam, status, page, size).map { it.toDTO() },
+        page = page,
+        totalPages = shipmentService.totalPages(searchParam, status, size),
+    )
 
     @GetMapping("/envios/{id}")
     fun getShipmentById(@PathVariable id:Int): ShipmentDTO =

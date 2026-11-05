@@ -2,6 +2,7 @@ package ar.edu.unsam.algo3.service
 
 import ar.edu.unsam.algo3.domain.Carrier
 import ar.edu.unsam.algo3.domain.Shipment
+import ar.edu.unsam.algo3.domain.ShipmentStatus
 import ar.edu.unsam.algo3.dto.ShipmentInputDTO
 import ar.edu.unsam.algo3.dto.toShipment
 import ar.edu.unsam.algo3.repository.CarrierRepository
@@ -48,4 +49,11 @@ class ShipmentService(
         shipmentRepository.update(updatedShipment)
         return updatedShipment
     }
+
+    fun page(search: String?, status: ShipmentStatus?, page: Int, size: Int):
+            List<Shipment> =
+            shipmentRepository.findPage(search, status, LocalDate.now(), offset = (page - 1) * size, limit = size)
+
+    fun totalPages(search: String?, status: ShipmentStatus?, size: Int): Int =
+        maxOf(1, (shipmentRepository.count(search, status, LocalDate.now()) + size -1) / size)
 }
