@@ -5,7 +5,7 @@ import org.springframework.stereotype.Repository
 
 @Repository
 class ShipmentRepository: BaseRepository<Shipment>() {
-    override fun searchByName(text: String): List<Shipment> {
+    override fun filterMatches(text: String): List<Shipment> {
         val clients = this.entities.filter { it.client.lowercase().contains(text.lowercase()) }
         return clients.ifEmpty { searchById(text)
         }
