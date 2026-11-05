@@ -44,4 +44,10 @@ abstract class BaseRepository<T : Identifiable> {
     }
 
     protected abstract fun filterMatches(text: String): List<T>
+
+    fun getPaginated(offset: Int, limit: Int): List<T> {
+        return this.entities
+            .drop(offset)
+            .take(limit)
+    }
 }
