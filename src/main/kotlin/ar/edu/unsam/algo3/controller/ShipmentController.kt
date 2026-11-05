@@ -9,6 +9,7 @@ import ar.edu.unsam.algo3.service.ShipmentService
 import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.CrossOrigin
 import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.web.bind.annotation.PatchMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
@@ -35,5 +36,9 @@ class ShipmentController(private val shipmentService: ShipmentService, private v
     @ResponseStatus(HttpStatus.CREATED)
     fun createShipment(@RequestBody data: ShipmentInputDTO): Shipment =
         shipmentService.create(data)
+
+    @PatchMapping("envios/{id}/entrega")
+    fun deliverShipment(@PathVariable id:Int) =
+        shipmentService.deliver(id).toDTO()
 
 }

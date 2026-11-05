@@ -9,6 +9,7 @@ import ar.edu.unsam.algo3.repository.CarrierRepository
 import ar.edu.unsam.algo3.repository.ShipmentRepository
 import org.springframework.stereotype.Service
 import org.uqbar.biblioteca.domain.NotFoundException
+import java.time.LocalDate
 
 @Service
 class ShipmentService(
@@ -31,4 +32,11 @@ class ShipmentService(
     fun carrierByID(id: Int): Carrier =
         carrierRepository.findById(id)
             ?: throw NotFoundException("No se encontró el transportista de id: $id")
+
+    fun deliver(id: Int): Shipment {
+        val shipment = shipmentById(id)
+        shipment.deliver(LocalDate.now())
+        shipmentRepository.update(shipment)
+        return shipment
+    }
 }
