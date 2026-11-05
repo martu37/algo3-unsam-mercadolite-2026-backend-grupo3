@@ -40,7 +40,7 @@ class CarrierController(private val carrierRepository: CarrierRepository) {
 
     @DeleteMapping("/transportistas/{id}")
     fun deleteCarrier(@PathVariable id: Int): ResponseEntity<String> {
-        carrierRepository.deleteById(id)
+        carrierRepository.delete(id)
         return ResponseEntity.ok("""{"message":"ok"}""")
     }
 

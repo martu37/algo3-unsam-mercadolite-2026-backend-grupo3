@@ -5,8 +5,10 @@ import org.uqbar.biblioteca.domain.BusinessException
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
-class Shipment: Identifiable<String> {
-    override var id = ""
+class Shipment: Identifiable {
+    override var id: Int = 0
+    val trackingNumber: String
+        get() = "AR-" + id.toString().padStart(6, '0')
     var client: String=""
     var destination: String=""
     var carrier:Carrier?=null
@@ -39,9 +41,6 @@ class Shipment: Identifiable<String> {
     }
 
     override fun validate() {
-        if (id.isBlank()){
-            throw BusinessException("El N° de envío no debe ser vacio")
-        }
         if (client.isBlank()){
             throw BusinessException("Se necesita un nombre de cleinte")
         }

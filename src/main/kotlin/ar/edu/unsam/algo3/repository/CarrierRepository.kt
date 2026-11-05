@@ -6,7 +6,7 @@ import org.uqbar.biblioteca.domain.BusinessException
 import org.uqbar.biblioteca.domain.NotFoundException
 
 @Repository
-class CarrierRepository: BaseRepository<Carrier, Int>() {
+class CarrierRepository: BaseRepository<Carrier>() {
     private var nextId = 1
 
     override fun add(entity: Carrier) {

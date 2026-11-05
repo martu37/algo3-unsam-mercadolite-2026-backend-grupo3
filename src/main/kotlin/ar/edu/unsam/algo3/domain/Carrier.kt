@@ -11,7 +11,7 @@ class Carrier(
     var phone: String = "",
     var coverage: String = "",
     var carrierStatus: CarrierStatus = CarrierStatus.ACTIVE
-): Identifiable<Int> {
+): Identifiable {
     override fun validate(){
         if(name.isBlank()) {
             throw BusinessException("El nombre no puede estar vacío")

@@ -45,20 +45,20 @@ class MercadoLiteBootstrap(
         val today = LocalDate.now()
 
         listOf(
-            shipment("AR-100234", "Martín Gutiérrez", "Palermo, CABA", andreani, today.plusDays(2)),
-            shipment("AR-100235", "Lucía Fernández", "Rosario, Santa Fe", oca, today.plusDays(1)),
-            shipment("AR-100236", "Diego Sosa", "Córdoba, Córdoba", correoArgentino, today.minusDays(3)),
-            delivered("AR-100237", "Sofía Ramírez", "La Plata, Bs. As.", andreani, today.minusDays(2)),
-            delivered("AR-100238", "Julián Torres", "Mar del Plata, Bs. As.", oca, today),
-            shipment("AR-100239", "Valentina Díaz", "Mendoza, Mendoza", andreani, today.plusDays(3)),
-            shipment("AR-100240", "Nicolás Herrera", "S. M. de Tucumán, Tucumán", correoArgentino, today.minusDays(5)),
-            shipment("AR-100241", "Camila Acosta", "Neuquén, Neuquén", urbano, today.plusDays(4)),
-            delivered("AR-100242", "Tomás Medina", "Salta, Salta", oca, today.minusDays(1)),
-            shipment("AR-100243", "Agustina Rojas", "Bahía Blanca, Bs. As.", urbano, today.plusDays(1)),
-            shipment("AR-100244", "Julián Pereyra", "Santa Fe, Santa Fe", andreani, today.minusDays(1)),
-            delivered("AR-100245", "Paula Giménez", "Corrientes, Corrientes", correoArgentino, today.minusDays(3)),
-            shipment("AR-100246", "Sofía Ledesma", "San Juan, San Juan", oca, today.minusDays(1)),
-            shipment("AR-100247", "Lautaro Vega", "Resistencia, Chaco", urbano, today.plusDays(6)),
+            shipment("Martín Gutiérrez", "Palermo, CABA", andreani, today.plusDays(2)),
+            shipment("Lucía Fernández", "Rosario, Santa Fe", oca, today.plusDays(1)),
+            shipment("Diego Sosa", "Córdoba, Córdoba", correoArgentino, today.minusDays(3)),
+            delivered("Sofía Ramírez", "La Plata, Bs. As.", andreani, today.minusDays(2)),
+            delivered("Julián Torres", "Mar del Plata, Bs. As.", oca, today),
+            shipment("Valentina Díaz", "Mendoza, Mendoza", andreani, today.plusDays(3)),
+            shipment("Nicolás Herrera", "S. M. de Tucumán, Tucumán", correoArgentino, today.minusDays(5)),
+            shipment("Camila Acosta", "Neuquén, Neuquén", urbano, today.plusDays(4)),
+            delivered("Tomás Medina", "Salta, Salta", oca, today.minusDays(1)),
+            shipment("Agustina Rojas", "Bahía Blanca, Bs. As.", urbano, today.plusDays(1)),
+            shipment("Julián Pereyra", "Santa Fe, Santa Fe", andreani, today.minusDays(1)),
+            delivered("Paula Giménez", "Corrientes, Corrientes", correoArgentino, today.minusDays(3)),
+            shipment("Sofía Ledesma", "San Juan, San Juan", oca, today.minusDays(1)),
+            shipment( "Lautaro Vega", "Resistencia, Chaco", urbano, today.plusDays(6)),
         ).forEach { shipmentRepository.add(it) }
     }
 
@@ -68,13 +68,11 @@ class MercadoLiteBootstrap(
     }
 
     private fun shipment(
-        id: String,
         client: String,
         destination: String,
         carrier: Carrier,
         arrivalDate: LocalDate,
     ) = Shipment().apply {
-        this.id = id
         this.client = client
         this.destination = destination
         this.carrier = carrier
@@ -82,12 +80,11 @@ class MercadoLiteBootstrap(
     }
 
     private fun delivered(
-        id: String,
         client: String,
         destination: String,
         carrier: Carrier,
         deliveredDate: LocalDate,
-    ) = shipment(id, client, destination, carrier, deliveredDate).apply {
+    ) = shipment(client, destination, carrier, deliveredDate).apply {
         this.deliveredDate = deliveredDate
     }
 }
