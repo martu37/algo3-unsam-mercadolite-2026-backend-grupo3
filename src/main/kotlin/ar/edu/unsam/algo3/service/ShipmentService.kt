@@ -1,0 +1,34 @@
+package ar.edu.unsam.algo3.service
+
+import ar.edu.unsam.algo3.domain.Carrier
+import ar.edu.unsam.algo3.domain.Shipment
+import ar.edu.unsam.algo3.dto.ShipmentDTO
+import ar.edu.unsam.algo3.dto.ShipmentInputDTO
+import ar.edu.unsam.algo3.dto.toShipment
+import ar.edu.unsam.algo3.repository.CarrierRepository
+import ar.edu.unsam.algo3.repository.ShipmentRepository
+import org.springframework.stereotype.Service
+import org.uqbar.biblioteca.domain.NotFoundException
+
+@Service
+class ShipmentService(
+    val shipmentRepository: ShipmentRepository,
+    val carrierRepository: CarrierRepository,
+) {
+    fun shipmentById(id: Int): Shipment =
+        shipmentRepository.findById(id)
+            ?: throw NotFoundException("No se encontró el envío con id: $id")
+
+    fun shipments(searchParam: String?): List<Shipment> =
+        shipmentRepository.search(searchParam)
+
+    fun create(data: ShipmentInputDTO): Shipment {
+        val shipment = data.toShipment(carrierByID(data.carrierId))
+        shipmentRepository.add(shipment)
+        return shipment
+    }
+
+    fun carrierByID(id: Int): Carrier =
+        carrierRepository.findById(id)
+            ?: throw NotFoundException("No se encontró el transportista de id: $id")
+}

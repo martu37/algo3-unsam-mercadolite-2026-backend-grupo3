@@ -1,15 +1,19 @@
 package ar.edu.unsam.algo3.dto
 
 import ar.edu.unsam.algo3.domain.Shipment
+import ar.edu.unsam.algo3.service.DashboardSummary
 import java.time.LocalDate
 
 class DashboardDTO{
-    var pendingOrders = 0
-    var inTransit = 0
-    var deliveredToday = 0
-    var delayed = 0
+    var counters: Map<String, Int> = mapOf()
     var delayedShipments: List<DelayedShipmentDTO> = listOf()
     var upcomingDeliveries: List<UpcomingDeliveryDTO> = listOf()
+}
+
+fun DashboardSummary.toDTO(): DashboardDTO = DashboardDTO().also { dto ->
+    dto.counters = this.counters
+    dto.delayedShipments = this.delayedShipments.map { it.toDelayedDTO(this.date) }
+    dto.upcomingDeliveries = this.upcomingDeliveries.map { it.toUpcomingDTO() }
 }
 
 class DelayedShipmentDTO {

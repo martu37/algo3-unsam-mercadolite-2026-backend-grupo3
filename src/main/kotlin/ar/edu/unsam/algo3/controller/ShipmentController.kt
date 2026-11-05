@@ -2,8 +2,10 @@ package ar.edu.unsam.algo3.controller
 
 import ar.edu.unsam.algo3.domain.Shipment
 import ar.edu.unsam.algo3.dto.ShipmentDTO
+import ar.edu.unsam.algo3.dto.ShipmentInputDTO
 import ar.edu.unsam.algo3.dto.toDTO
 import ar.edu.unsam.algo3.repository.ShipmentRepository
+import ar.edu.unsam.algo3.service.ShipmentService
 import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.CrossOrigin
 import org.springframework.web.bind.annotation.GetMapping
@@ -17,32 +19,21 @@ import org.uqbar.biblioteca.domain.NotFoundException
 
 @RestController
 @CrossOrigin(origins= ["http://localhost:5173"])
-class ShipmentController(private val shipmentRepository: ShipmentRepository){
+class ShipmentController(private val shipmentService: ShipmentService, private val shipmentRepository: ShipmentRepository) {
 
     @GetMapping("/envios")
-    fun getShipments(@RequestParam(value = "searchParam", required = false) searchParam: String?): List<ShipmentDTO> {
-        return this.shipmentRepository.search(searchParam).map { it.toDTO() }
+    fun getShipments(@RequestParam(required = false) searchParam: String?): List<ShipmentDTO> {
+        return shipmentService.shipments(searchParam).map { it.toDTO() }
     }
 
     @GetMapping("/envios/{id}")
     fun getShipmentById(@PathVariable id:Int): ShipmentDTO {
-        return getShipment(id).toDTO()
+        return shipmentService.shipmentById(id).toDTO()
     }
 
     @PostMapping("/envios")
     @ResponseStatus(HttpStatus.CREATED)
-    fun createShipment(@RequestBody shipment: Shipment): Shipment {
-        this.shipmentRepository.add(shipment)
-        return shipment
-    }
-
-    private fun getShipment(shipmentId: Int): Shipment {
-
-        val shipment: Shipment? = this.shipmentRepository.findById(shipmentId)
-        if (shipment == null) {
-            throw NotFoundException("No existe el libro con el identificador $shipmentId")
-        }
-        return shipment
-    }
+    fun createShipment(@RequestBody data: ShipmentInputDTO): Shipment =
+        shipmentService.create(data)
 
 }
