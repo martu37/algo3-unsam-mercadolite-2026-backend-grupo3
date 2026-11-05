@@ -13,13 +13,15 @@ abstract class BaseRepository<T : Identifiable> {
 
     open fun add(entity: T){
         if (entity.id == 0) {
+        entity.validate()
         entity.id = nextID
         nextID++
         this.entities.add(entity)
         }
     }
 
-    protected fun update(entity: T) {
+    fun update(entity: T) {
+        entity.validate()
         val index = this.entities.indexOfFirst { it.id == entity.id }
         if (index >= 0) {
             this.entities[index] = entity

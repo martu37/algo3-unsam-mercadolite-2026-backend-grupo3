@@ -6,7 +6,7 @@ import org.uqbar.biblioteca.domain.BusinessException
 enum class CarrierStatus(val description: String) { ACTIVE("Activo"), INACTIVE("Inactivo") }
 
 class Carrier(
-    override var id: Int,
+    override var id: Int = 0,
     var name: String = "",
     var phone: String = "",
     var coverage: String = "",
