@@ -1,5 +1,7 @@
 package ar.edu.unsam.algo3.repository
 
+import org.uqbar.biblioteca.domain.NotFoundException
+
 interface Identifiable {
     var id: Int
     fun validate()
@@ -7,18 +9,24 @@ interface Identifiable {
 
 abstract class BaseRepository<T : Identifiable> {
     protected val entities: MutableList<T> = mutableListOf<T>()
+    private var nextID: Int = 1
 
     open fun add(entity: T){
-        this.set(entity)
+        if (entity.id == 0) {
+        entity.validate()
+        entity.id = nextID
+        nextID++
+        this.entities.add(entity)
+        }
     }
 
-    protected fun set(entity: T) {
+    fun update(entity: T) {
         entity.validate()
         val index = this.entities.indexOfFirst { it.id == entity.id }
         if (index >= 0) {
             this.entities[index] = entity
         } else {
-            this.entities.add(entity)
+            throw NotFoundException("No se encontro el objeto a actualizar")
         }
     }
 
@@ -32,8 +40,8 @@ abstract class BaseRepository<T : Identifiable> {
 
     fun search(text: String? = null): List<T> {
         if (text.isNullOrBlank()) return this.entities.toList()
-        return searchByName(text)
+        return filterMatches(text)
     }
 
-    protected abstract fun searchByName(text: String): List<T>
+    protected abstract fun filterMatches(text: String): List<T>
 }

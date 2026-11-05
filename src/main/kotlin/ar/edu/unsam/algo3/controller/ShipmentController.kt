@@ -20,7 +20,6 @@ import org.uqbar.biblioteca.domain.NotFoundException
 class ShipmentController(private val shipmentRepository: ShipmentRepository){
 
     @GetMapping("/envios")
-    @ResponseStatus(HttpStatus.CREATED)
     fun getShipments(@RequestParam(value = "searchParam", required = false) searchParam: String?): List<ShipmentDTO> {
         return this.shipmentRepository.search(searchParam).map { it.toDTO() }
     }
@@ -31,6 +30,7 @@ class ShipmentController(private val shipmentRepository: ShipmentRepository){
     }
 
     @PostMapping("/envios")
+    @ResponseStatus(HttpStatus.CREATED)
     fun createShipment(@RequestBody shipment: Shipment): Shipment {
         this.shipmentRepository.add(shipment)
         return shipment

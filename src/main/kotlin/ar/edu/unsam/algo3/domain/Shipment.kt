@@ -5,8 +5,7 @@ import org.uqbar.biblioteca.domain.BusinessException
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
-class Shipment: Identifiable {
-    override var id: Int = 0
+class Shipment(override var id: Int = 0): Identifiable {
     val trackingNumber: String
         get() = "AR-" + id.toString().padStart(6, '0')
     var client: String=""
@@ -14,6 +13,7 @@ class Shipment: Identifiable {
     var carrier:Carrier?=null
     var arrivalDate: LocalDate = LocalDate.now()
     var deliveredDate: LocalDate? = null
+    var status: ShipmentStatus? = null
 
     fun isDelivered() = deliveredDate != null
 
@@ -42,7 +42,7 @@ class Shipment: Identifiable {
 
     override fun validate() {
         if (client.isBlank()){
-            throw BusinessException("Se necesita un nombre de cleinte")
+            throw BusinessException("Se necesita un nombre de cliente")
         }
         if (destination.isBlank()){
             throw BusinessException("Se necesita un destino")
