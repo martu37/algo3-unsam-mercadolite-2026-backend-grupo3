@@ -7,6 +7,7 @@ import ar.edu.unsam.algo3.dto.EstadoDTO
 import ar.edu.unsam.algo3.dto.toCarrier
 import ar.edu.unsam.algo3.dto.toDTO
 import ar.edu.unsam.algo3.repository.CarrierRepository
+import ar.edu.unsam.algo3.service.CarrierService
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.CrossOrigin
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
+import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestController
 import org.uqbar.biblioteca.domain.BusinessException
@@ -24,23 +26,15 @@ import org.uqbar.biblioteca.domain.NotFoundException
 
 @RestController
 @CrossOrigin(origins = ["http://localhost:5173"])
-class CarrierController(private val carrierRepository: CarrierRepository) {
-
-    @GetMapping("/transportistas")
-    fun getCarriers(): List<CarrierDTO> {
-        return carrierRepository.search().map {it.toDTO()}
-    }
-
+class CarrierController(private val carrierService: CarrierService) {
     @GetMapping("/transportistas/{id}")
     fun getCarrierById(@PathVariable id: Int): CarrierDTO {
-        val carrier = carrierRepository.findById(id)
-            ?: throw NotFoundException("El transportista $id no existe")
-        return carrier.toDTO()
+        return carrierService.getById(id).toDTO()
     }
 
     @DeleteMapping("/transportistas/{id}")
     fun deleteCarrier(@PathVariable id: Int): ResponseEntity<String> {
-        carrierRepository.delete(id)
+        carrierService.delete(id)
         return ResponseEntity.ok("""{"message":"ok"}""")
     }
 
@@ -48,48 +42,35 @@ class CarrierController(private val carrierRepository: CarrierRepository) {
     fun getCarrierStatuses(): List<EstadoDTO> =
         CarrierStatus.entries.map { it.toDTO() }
 
+    @GetMapping("/transportistas")
+    fun getCarriers(
+        @RequestParam(required = false) text: String?,
+        @RequestParam(defaultValue = "0") offset: Int,
+        @RequestParam(defaultValue = "10") limit: Int
+    ): List<CarrierDTO> {
+        return carrierService.getCarriers(text, offset, limit).map { it.toDTO() }
+    }
+
     @PostMapping("/transportistas")
     @ResponseStatus(HttpStatus.CREATED)
     fun createCarrier(@RequestBody carrierDTO: CarrierDTO): CarrierDTO  {
         val carrier = carrierDTO.toCarrier()
-        carrier.id = 0
-        validateUniqueName(carrier)
-        carrierRepository.add(carrier)
-        return carrier.toDTO()
+        val savedCarrier = carrierService.add(carrier)
+        return savedCarrier.toDTO()
     }
 
     @PutMapping("/transportistas/{id}")
     fun updateCarrier(
-        @PathVariable id: String,
+        @PathVariable id: Int,
         @RequestBody carrierDTO: CarrierDTO
     ): CarrierDTO {
-        val existingCarrier = getCarrier(id)
+        if (carrierDTO.id != 0 && carrierDTO.id != id) {
+            throw BusinessException("Conflicto de datos: El identificador de la URL no coincide con el de la petición")
+        }
         val carrier = carrierDTO.toCarrier()
-        carrier.id = existingCarrier.id
-        validateUniqueName(carrier)
-        carrierRepository.update(carrier)
-        return carrier.toDTO()
+        carrier.id = id
+        val updatedCarrier = carrierService.update(carrier)
+        return updatedCarrier.toDTO()
     }
 
-    private fun validateUniqueName(carrier: Carrier) {
-        if (carrierRepository.existsByName(carrier.name, carrier.id)) {
-            throw BusinessException("Ya existe un transportista con el nombre ${carrier.name.trim()}")
-        }
-    }
-
-    private fun getCarrier(id: String): Carrier {
-        val carrier: Carrier?
-
-        try {
-            carrier = carrierRepository.findById(id.toInt())
-        } catch (e: NumberFormatException) {
-            throw BusinessException("El id debe ser un número entero")
-        }
-
-        if (carrier == null) {
-            throw NotFoundException("No existe el transportista con el identificador $id")
-        }
-
-        return carrier
-    }
 }

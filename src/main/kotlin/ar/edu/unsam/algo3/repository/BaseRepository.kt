@@ -35,6 +35,9 @@ abstract class BaseRepository<T : Identifiable> {
     }
 
     fun delete(id: Int) {
+        if (this.findById(id) == null) {
+            throw NotFoundException("No se encontro el objeto a eliminar")
+        }
         this.entities.removeIf { it.id == id }
     }
 
@@ -45,8 +48,8 @@ abstract class BaseRepository<T : Identifiable> {
 
     protected abstract fun filterMatches(text: String): List<T>
 
-    fun getPaginated(offset: Int, limit: Int): List<T> {
-        return this.entities
+    fun getPaginated(text: String?,offset: Int, limit: Int): List<T> {
+        return this.search(text)
             .drop(offset)
             .take(limit)
     }

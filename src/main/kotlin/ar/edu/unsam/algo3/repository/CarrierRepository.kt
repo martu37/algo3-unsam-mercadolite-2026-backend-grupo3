@@ -7,9 +7,14 @@ import org.uqbar.biblioteca.domain.NotFoundException
 
 @Repository
 class CarrierRepository: BaseRepository<Carrier>() {
-    fun existsByName(name: String, excludeId: Int): Boolean {
+    override fun add(entity: Carrier) {
+        existsByName(entity.name)
+        super.add(entity)
+    }
+
+    fun existsByName(name: String): Boolean {
         return entities.any {
-            it.id != excludeId && it.name.trim().equals(name.trim(), ignoreCase = true)
+            it.name.trim().equals(name.trim(), ignoreCase = true)
         }
     }
 
