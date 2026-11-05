@@ -67,7 +67,7 @@ class CarrierController(private val carrierRepository: CarrierRepository) {
         val carrier = carrierDTO.toCarrier()
         carrier.id = existingCarrier.id
         validateUniqueName(carrier)
-        carrierRepository.add(carrier)
+        carrierRepository.update(carrier)
         return carrier.toDTO()
     }
 
