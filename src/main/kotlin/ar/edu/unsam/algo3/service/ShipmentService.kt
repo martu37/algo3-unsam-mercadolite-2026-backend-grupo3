@@ -2,7 +2,6 @@ package ar.edu.unsam.algo3.service
 
 import ar.edu.unsam.algo3.domain.Carrier
 import ar.edu.unsam.algo3.domain.Shipment
-import ar.edu.unsam.algo3.dto.ShipmentDTO
 import ar.edu.unsam.algo3.dto.ShipmentInputDTO
 import ar.edu.unsam.algo3.dto.toShipment
 import ar.edu.unsam.algo3.repository.CarrierRepository
@@ -29,7 +28,7 @@ class ShipmentService(
         return shipment
     }
 
-    fun carrierByID(id: Int): Carrier =
+    private fun carrierByID(id: Int): Carrier =
         carrierRepository.findById(id)
             ?: throw NotFoundException("No se encontró el transportista de id: $id")
 
@@ -38,5 +37,15 @@ class ShipmentService(
         shipment.deliver(LocalDate.now())
         shipmentRepository.update(shipment)
         return shipment
+    }
+
+    fun update(id: Int, data: ShipmentInputDTO): Shipment {
+        val existingShipment = shipmentById(id)
+        val updatedShipment = data.toShipment(carrierByID(data.carrierId)).also {
+            it.id = existingShipment.id
+            it.deliveredDate = existingShipment.deliveredDate
+        }
+        shipmentRepository.update(updatedShipment)
+        return updatedShipment
     }
 }

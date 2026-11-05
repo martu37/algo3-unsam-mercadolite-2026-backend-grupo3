@@ -17,8 +17,8 @@ data class ShipmentDTO(
 fun Shipment.toDTO() = ShipmentDTO(id= id, trackingNumber = trackingNumber, client = client, destination = destination, status = currentStatus(LocalDate.now()).description, carrierName = carrier?.name, arrivalDate = arrivalDate)
 
 data class ShipmentInputDTO(
-    val client: String,
-    val destination: String,
+    val client: String = "",
+    val destination: String = "",
     val carrierId: Int = 0,
     val arrivalDate: LocalDate = LocalDate.now(),
 )

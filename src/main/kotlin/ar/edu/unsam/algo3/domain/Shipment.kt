@@ -13,7 +13,6 @@ class Shipment(override var id: Int = 0): Identifiable {
     var carrier:Carrier?=null
     var arrivalDate: LocalDate = LocalDate.now()
     var deliveredDate: LocalDate? = null
-    var status: ShipmentStatus? = null
 
     fun isDelivered() = deliveredDate != null
 

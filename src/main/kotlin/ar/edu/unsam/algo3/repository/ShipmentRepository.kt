@@ -33,5 +33,4 @@ class ShipmentRepository: BaseRepository<Shipment>() {
 
     fun countDeliveredOn(date: LocalDate): Int =
         entities.count { it.wasDeliveredOn(date) }
-
 }
