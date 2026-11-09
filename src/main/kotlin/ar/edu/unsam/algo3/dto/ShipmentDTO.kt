@@ -21,6 +21,7 @@ data class ShipmentInputDTO(
     val destination: String = "",
     val carrierId: Int = 0,
     val arrivalDate: LocalDate = LocalDate.now(),
+    val orderId: Int = 0,
 )
 
 fun ShipmentInputDTO.toShipment(carrier: Carrier)= Shipment().also {
