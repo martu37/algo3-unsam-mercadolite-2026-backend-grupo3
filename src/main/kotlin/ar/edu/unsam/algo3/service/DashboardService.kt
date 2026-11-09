@@ -1,5 +1,7 @@
 package ar.edu.unsam.algo3.service
 
+import ar.edu.unsam.algo3.domain.Shipment
+import ar.edu.unsam.algo3.domain.ShipmentStatus
 import ar.edu.unsam.algo3.dto.DashboardDTO
 import ar.edu.unsam.algo3.repository.ShipmentRepository
 import org.springframework.stereotype.Service
@@ -7,27 +9,34 @@ import java.time.LocalDate
 import ar.edu.unsam.algo3.dto.toDelayedDTO
 import ar.edu.unsam.algo3.dto.toUpcomingDTO
 
+class DashboardSummary(
+    val date: LocalDate,
+    val counters: Map<String, Int>,
+    val delayedShipments: List<Shipment>,
+    val upcomingDeliveries: List<Shipment>,
+)
+
 @Service
 class DashboardService(
     val shipmentRepository: ShipmentRepository,
     ) {
-    fun summary() : DashboardDTO {
+    fun summary() : DashboardSummary {
         val today = LocalDate.now()
-        val shipments = shipmentRepository.search()
-        val inTransit = shipments.filter { it.isInTransit(today) }
-        val delayed = shipments.filter { it.isDelayed(today) }
 
-        return DashboardDTO().also { dto ->
-            dto.pendingOrders = 0
-            dto.inTransit = inTransit.size
-            dto.deliveredToday = shipments.count { it.wasDeliveredOn(today) }
-            dto.delayed = delayed.size
-            dto.delayedShipments = delayed
-                .sortedByDescending { it.daysDelayed(today) }
-                .map { it.toDelayedDTO(today) }
-            dto.upcomingDeliveries = inTransit
-                .sortedBy { it.arrivalDate }
-                .map { it.toUpcomingDTO() }
+        return DashboardSummary(
+            date = today,
+            counters = mapOf(
+                "pendingOrders" to 0,
+                "inTransit" to shipmentRepository.countByStatus(ShipmentStatus.IN_TRANSIT, today),
+                "deliveredToday" to shipmentRepository.countDeliveredOn(today),
+                "delayed" to shipmentRepository.countByStatus(ShipmentStatus.DELAYED, today)
+            ),
+            delayedShipments = shipmentRepository.findByStatus(ShipmentStatus.DELAYED, today, limit = MAX_LIST_ITEMS),
+            upcomingDeliveries = shipmentRepository.findByStatus(ShipmentStatus.IN_TRANSIT, today, limit = MAX_LIST_ITEMS)
+            )
+        }
+
+        companion object {
+            const val MAX_LIST_ITEMS = 4
         }
     }
-}

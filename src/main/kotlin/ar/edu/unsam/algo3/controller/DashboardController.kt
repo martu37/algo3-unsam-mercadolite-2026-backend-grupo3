@@ -1,5 +1,6 @@
 package ar.edu.unsam.algo3.controller
 
+import ar.edu.unsam.algo3.dto.toDTO
 import ar.edu.unsam.algo3.service.DashboardService
 import org.springframework.web.bind.annotation.CrossOrigin
 import org.springframework.web.bind.annotation.GetMapping
@@ -11,5 +12,5 @@ class DashboardController(
     val dasboardService: DashboardService,
 ) {
     @GetMapping("/dashboard")
-    fun dashboard() = dasboardService.summary()
+    fun dashboard() = dasboardService.summary().toDTO()
 }
