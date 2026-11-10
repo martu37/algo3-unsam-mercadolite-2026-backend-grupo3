@@ -1,0 +1,19 @@
+package ar.edu.unsam.algo3.dto
+
+import ar.edu.unsam.algo3.domain.Order
+
+data class OrderDTO(
+    val id: Int,
+    val trackingNumber: String,
+    val customer: String,
+    val destination: String,
+    val product: String,
+)
+
+fun Order.toDTO() = OrderDTO(
+    id = id,
+    trackingNumber = trackingNumber,
+    customer = customer,
+    destination = destination,
+    product = product,
+)

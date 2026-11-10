@@ -1,0 +1,14 @@
+package ar.edu.unsam.algo3.repository
+
+import ar.edu.unsam.algo3.domain.Order
+import org.springframework.stereotype.Repository
+
+@Repository
+class OrderRepository: BaseRepository<Order>() {
+    override fun filterMatches(text: String): List<Order> {
+        val term = text.trim().lowercase()
+        return entities.filter {
+            it.customer.lowercase().contains(term) || it.trackingNumber.lowercase().contains(term)
+        }
+    }
+}

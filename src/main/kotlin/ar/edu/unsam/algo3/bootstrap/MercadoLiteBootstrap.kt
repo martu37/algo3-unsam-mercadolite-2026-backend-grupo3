@@ -2,8 +2,10 @@ package ar.edu.unsam.algo3.bootstrap
 
 import ar.edu.unsam.algo3.domain.Carrier
 import ar.edu.unsam.algo3.domain.CarrierStatus
+import ar.edu.unsam.algo3.domain.Order
 import ar.edu.unsam.algo3.domain.Shipment
 import ar.edu.unsam.algo3.repository.CarrierRepository
+import ar.edu.unsam.algo3.repository.OrderRepository
 import ar.edu.unsam.algo3.repository.ShipmentRepository
 import org.springframework.beans.factory.InitializingBean
 import org.springframework.stereotype.Component
@@ -13,6 +15,7 @@ import java.time.LocalDate
 class MercadoLiteBootstrap(
     val carrierRepository: CarrierRepository,
     val shipmentRepository: ShipmentRepository,
+    val orderRepository: OrderRepository,
 ) : InitializingBean {
 
     private lateinit var andreani: Carrier
@@ -65,6 +68,7 @@ class MercadoLiteBootstrap(
     override fun afterPropertiesSet() {
         createCarriers()
         createShipments()
+        createOrders()
     }
 
     private fun shipment(
@@ -86,5 +90,29 @@ class MercadoLiteBootstrap(
         deliveredDate: LocalDate,
     ) = shipment(client, destination, carrier, deliveredDate).apply {
         this.deliveredDate = deliveredDate
+    }
+
+    fun createOrders() {
+        listOf(
+            order("AR-100260", "Rocío Benítez", "Villa Crespo, CABA", "Auriculares inalámbricos"),
+            order("AR-100261", "Emiliano Cabrera", "Godoy Cruz, Mendoza", "Cafetera express"),
+            order("AR-100262", "Florencia Ibáñez", "San Isidro, Bs. As.", "Zapatillas running"),
+            order("AR-100263", "Gonzalo Ríos", "Rafaela, Santa Fe", "Monitor 27\""),
+            order("AR-100264", "Malena Ferreyra", "Posadas, Misiones", "Set de mate"),
+            order("AR-100265", "Ignacio Peralta", "Río Cuarto, Córdoba", "Teclado mecánico"),
+
+        ).forEach { orderRepository.add(it) }
+    }
+
+    private fun order(
+        trackingNumber: String,
+        customer: String,
+        destination: String,
+        product: String,
+    ) = Order().apply {
+        this.trackingNumber = trackingNumber
+        this.customer = customer
+        this.destination = destination
+        this.product = product
     }
 }

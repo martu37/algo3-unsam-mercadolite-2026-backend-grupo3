@@ -1,11 +1,13 @@
 package ar.edu.unsam.algo3.service
 
 import ar.edu.unsam.algo3.domain.Carrier
+import ar.edu.unsam.algo3.domain.Order
 import ar.edu.unsam.algo3.domain.Shipment
 import ar.edu.unsam.algo3.domain.ShipmentStatus
 import ar.edu.unsam.algo3.dto.ShipmentInputDTO
 import ar.edu.unsam.algo3.dto.toShipment
 import ar.edu.unsam.algo3.repository.CarrierRepository
+import ar.edu.unsam.algo3.repository.OrderRepository
 import ar.edu.unsam.algo3.repository.ShipmentRepository
 import org.springframework.stereotype.Service
 import org.uqbar.biblioteca.domain.NotFoundException
@@ -15,6 +17,7 @@ import java.time.LocalDate
 class ShipmentService(
     val shipmentRepository: ShipmentRepository,
     val carrierRepository: CarrierRepository,
+    val orderRepository: OrderRepository
 ) {
     fun shipmentById(id: Int): Shipment =
         shipmentRepository.findById(id)
@@ -24,8 +27,10 @@ class ShipmentService(
         shipmentRepository.search(searchParam)
 
     fun create(data: ShipmentInputDTO): Shipment {
+        val order = orderById(data.orderId)
         val shipment = data.toShipment(carrierByID(data.carrierId))
         shipmentRepository.add(shipment)
+        orderRepository.delete(order.id)
         return shipment
     }
 
@@ -56,4 +61,10 @@ class ShipmentService(
 
     fun totalPages(search: String?, status: ShipmentStatus?, size: Int): Int =
         maxOf(1, (shipmentRepository.count(search, status, LocalDate.now()) + size -1) / size)
+
+    private fun orderById(id: Int): Order =
+            orderRepository.findById(id)
+                ?: throw NotFoundException("No se encontró el pedido de id: $id")
+
+
 }
