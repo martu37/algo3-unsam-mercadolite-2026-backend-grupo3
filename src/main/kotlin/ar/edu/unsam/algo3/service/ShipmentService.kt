@@ -29,8 +29,10 @@ class ShipmentService(
     fun create(data: ShipmentInputDTO): Shipment {
         val order = orderById(data.orderId)
         val shipment = data.toShipment(carrierByID(data.carrierId))
+        shipment.validate()
+        order.ship()
         shipmentRepository.add(shipment)
-        orderRepository.delete(order.id)
+        orderRepository.update(order)
         return shipment
     }
 

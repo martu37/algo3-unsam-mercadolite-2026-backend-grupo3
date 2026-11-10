@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service
 import java.time.LocalDate
 import ar.edu.unsam.algo3.dto.toDelayedDTO
 import ar.edu.unsam.algo3.dto.toUpcomingDTO
+import ar.edu.unsam.algo3.repository.OrderRepository
 
 class DashboardSummary(
     val date: LocalDate,
@@ -19,6 +20,7 @@ class DashboardSummary(
 @Service
 class DashboardService(
     val shipmentRepository: ShipmentRepository,
+    val orderRepository: OrderRepository,
     ) {
     fun summary() : DashboardSummary {
         val today = LocalDate.now()
@@ -26,7 +28,7 @@ class DashboardService(
         return DashboardSummary(
             date = today,
             counters = mapOf(
-                "pendingOrders" to 0,
+                "pendingOrders" to orderRepository.search().count{ it.isPending() },
                 "inTransit" to shipmentRepository.countByStatus(ShipmentStatus.IN_TRANSIT, today),
                 "deliveredToday" to shipmentRepository.countDeliveredOn(today),
                 "delayed" to shipmentRepository.countByStatus(ShipmentStatus.DELAYED, today)

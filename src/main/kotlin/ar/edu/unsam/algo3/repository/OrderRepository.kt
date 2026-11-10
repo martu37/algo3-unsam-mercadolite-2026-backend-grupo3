@@ -11,4 +11,6 @@ class OrderRepository: BaseRepository<Order>() {
             it.customer.lowercase().contains(term) || it.trackingNumber.lowercase().contains(term)
         }
     }
+    fun findByUser(userName: String): List<Order> =
+        entities.filter { it.userName.equals(userName, ignoreCase = true) }
 }
