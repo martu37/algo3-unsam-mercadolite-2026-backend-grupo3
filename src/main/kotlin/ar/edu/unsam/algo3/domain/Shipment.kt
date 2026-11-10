@@ -6,10 +6,11 @@ import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
 class Shipment(override var id: Int = 0): Identifiable {
-    val trackingNumber: String
-        get() = "AR-" + id.toString().padStart(6, '0')
+    var trackingNumber: String = ""
     var client: String=""
     var destination: String=""
+    var address: String=""
+    var product: String=""
     var carrier:Carrier?=null
     var arrivalDate: LocalDate = LocalDate.now()
     var deliveredDate: LocalDate? = null
@@ -40,6 +41,9 @@ class Shipment(override var id: Int = 0): Identifiable {
     }
 
     override fun validate() {
+        if (trackingNumber.isBlank()) {
+            throw BusinessException("Se necesita el numero de pedido")
+        }
         if (client.isBlank()){
             throw BusinessException("Se necesita un nombre de cliente")
         }
@@ -48,6 +52,12 @@ class Shipment(override var id: Int = 0): Identifiable {
         }
         if (carrier == null){
             throw BusinessException("Se debe asignar un transportista")
+        }
+        if (address.isBlank()){
+            throw BusinessException("Se debe asignar una direccion")
+        }
+        if (product.isBlank()){
+            throw BusinessException("Se necesita un producto")
         }
     }
 }

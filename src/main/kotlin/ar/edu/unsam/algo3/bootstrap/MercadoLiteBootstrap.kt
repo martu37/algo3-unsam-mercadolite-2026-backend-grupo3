@@ -48,21 +48,24 @@ class MercadoLiteBootstrap(
         val today = LocalDate.now()
 
         listOf(
-            shipment("Martín Gutiérrez", "Palermo, CABA", andreani, today.plusDays(2)),
-            shipment("Lucía Fernández", "Rosario, Santa Fe", oca, today.plusDays(1)),
-            shipment("Diego Sosa", "Córdoba, Córdoba", correoArgentino, today.minusDays(3)),
-            delivered("Sofía Ramírez", "La Plata, Bs. As.", andreani, today.minusDays(2)),
-            delivered("Julián Torres", "Mar del Plata, Bs. As.", oca, today),
-            shipment("Valentina Díaz", "Mendoza, Mendoza", andreani, today.plusDays(3)),
-            shipment("Nicolás Herrera", "S. M. de Tucumán, Tucumán", correoArgentino, today.minusDays(5)),
-            shipment("Camila Acosta", "Neuquén, Neuquén", urbano, today.plusDays(4)),
-            delivered("Tomás Medina", "Salta, Salta", oca, today.minusDays(1)),
-            shipment("Agustina Rojas", "Bahía Blanca, Bs. As.", urbano, today.plusDays(1)),
-            shipment("Julián Pereyra", "Santa Fe, Santa Fe", andreani, today.minusDays(1)),
-            delivered("Paula Giménez", "Corrientes, Corrientes", correoArgentino, today.minusDays(3)),
-            shipment("Sofía Ledesma", "San Juan, San Juan", oca, today.minusDays(1)),
-            shipment( "Lautaro Vega", "Resistencia, Chaco", urbano, today.plusDays(6)),
-        ).forEach { shipmentRepository.add(it) }
+            shipment("Martín Gutiérrez", "Palermo, CABA", andreani, today.plusDays(2), "Av. Santa Fe 3200", "Notebook"),
+            shipment("Lucía Fernández", "Rosario, Santa Fe", oca, today.plusDays(1), "Bv. Oroño 1450", "Smart TV 50\""),
+            shipment("Diego Sosa", "Córdoba, Córdoba", correoArgentino, today.minusDays(3), "Av. Colón 820", "Bicicleta rodado 29"),
+            delivered("Sofía Ramírez", "La Plata, Bs. As.", andreani, today.minusDays(2), "Calle 7 1234", "Auriculares"),
+            delivered("Julián Torres", "Mar del Plata, Bs. As.", oca, today, "Av. Colón 2650", "Cafetera express"),
+            shipment("Valentina Díaz", "Mendoza, Mendoza", andreani, today.plusDays(3), "San Martín 1020", "Licuadora"),
+            shipment("Nicolás Herrera", "S. M. de Tucumán, Tucumán", correoArgentino, today.minusDays(5), "24 de Septiembre 560", "Celular"),
+            shipment("Camila Acosta", "Neuquén, Neuquén", urbano, today.plusDays(4), "Av. Argentina 340", "Campera de abrigo"),
+            delivered("Tomás Medina", "Salta, Salta", oca, today.minusDays(1), "Caseros 780", "Mochila"),
+            shipment("Agustina Rojas", "Bahía Blanca, Bs. As.", urbano, today.plusDays(1), "Alsina 215", "Zapatillas"),
+            shipment("Julián Pereyra", "Santa Fe, Santa Fe", andreani, today.minusDays(1), "Bv. Gálvez 1830", "Monitor 24\""),
+            delivered("Paula Giménez", "Corrientes, Corrientes", correoArgentino, today.minusDays(3), "Junín 1150", "Set de ollas"),
+            shipment("Sofía Ledesma", "San Juan, San Juan", oca, today.minusDays(1), "Av. Libertador 950", "Teclado"),
+            shipment("Lautaro Vega", "Resistencia, Chaco", urbano, today.plusDays(6), "Av. Sarmiento 600", "Parlante bluetooth"),
+        ).forEachIndexed { index, shipment ->
+            shipment.trackingNumber = "AR-" + (100001 + index)
+            shipmentRepository.add(shipment)
+        }
     }
 
     override fun afterPropertiesSet() {
@@ -76,11 +79,15 @@ class MercadoLiteBootstrap(
         destination: String,
         carrier: Carrier,
         arrivalDate: LocalDate,
+        address: String,
+        product: String,
     ) = Shipment().apply {
         this.client = client
         this.destination = destination
         this.carrier = carrier
         this.arrivalDate = arrivalDate
+        this.address = address
+        this.product = product
     }
 
     private fun delivered(
@@ -88,7 +95,9 @@ class MercadoLiteBootstrap(
         destination: String,
         carrier: Carrier,
         deliveredDate: LocalDate,
-    ) = shipment(client, destination, carrier, deliveredDate).apply {
+        address: String,
+        product: String,
+    ) = shipment(client, destination, carrier, deliveredDate, address, product).apply {
         this.deliveredDate = deliveredDate
     }
 
