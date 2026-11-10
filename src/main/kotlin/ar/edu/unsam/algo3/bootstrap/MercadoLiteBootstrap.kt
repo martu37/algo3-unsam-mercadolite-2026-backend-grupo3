@@ -94,23 +94,21 @@ class MercadoLiteBootstrap(
 
     fun createOrders() {
         listOf(
-            order("AR-100260", "Rocío Benítez", "Villa Crespo, CABA", "Auriculares inalámbricos"),
-            order("AR-100261", "Emiliano Cabrera", "Godoy Cruz, Mendoza", "Cafetera express"),
-            order("AR-100262", "Florencia Ibáñez", "San Isidro, Bs. As.", "Zapatillas running"),
-            order("AR-100263", "Gonzalo Ríos", "Rafaela, Santa Fe", "Monitor 27\""),
-            order("AR-100264", "Malena Ferreyra", "Posadas, Misiones", "Set de mate"),
-            order("AR-100265", "Ignacio Peralta", "Río Cuarto, Córdoba", "Teclado mecánico"),
+            order("Rocío Benítez", "Villa Crespo, CABA", "Auriculares inalámbricos"),
+            order("Emiliano Cabrera", "Godoy Cruz, Mendoza", "Cafetera express"),
+            order("Florencia Ibáñez", "San Isidro, Bs. As.", "Zapatillas running"),
+            order( "Gonzalo Ríos", "Rafaela, Santa Fe", "Monitor 27\""),
+            order( "Malena Ferreyra", "Posadas, Misiones", "Set de mate"),
+            order( "Ignacio Peralta", "Río Cuarto, Córdoba", "Teclado mecánico"),
 
         ).forEach { orderRepository.add(it) }
     }
 
     private fun order(
-        trackingNumber: String,
         customer: String,
         destination: String,
         product: String,
     ) = Order().apply {
-        this.trackingNumber = trackingNumber
         this.customer = customer
         this.destination = destination
         this.product = product

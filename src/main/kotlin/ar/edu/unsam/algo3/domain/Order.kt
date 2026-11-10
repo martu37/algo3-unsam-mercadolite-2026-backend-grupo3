@@ -4,15 +4,13 @@ import ar.edu.unsam.algo3.repository.Identifiable
 import org.uqbar.biblioteca.domain.BusinessException
 
 class Order(override var id: Int = 0) : Identifiable {
-    var trackingNumber: String = ""
+    val trackingNumber: String
+        get() = "AR-" + (FIRST_TRACKING_NUMBER + id - 1)
     var customer: String = ""
     var destination: String = ""
     var product: String = ""
 
     override fun validate() {
-        if (trackingNumber.isBlank()) {
-            throw BusinessException("Se necesita el numero de seguimiento")
-        }
         if (customer.isBlank()) {
             throw BusinessException("Se necesita un nombre de cliente")
         }
@@ -23,5 +21,8 @@ class Order(override var id: Int = 0) : Identifiable {
             throw BusinessException("Se necesita un producto")
         }
 
+    }
+    companion object {
+        const val FIRST_TRACKING_NUMBER = 100260
     }
 }

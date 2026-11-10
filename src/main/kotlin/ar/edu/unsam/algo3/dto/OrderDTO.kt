@@ -17,3 +17,15 @@ fun Order.toDTO() = OrderDTO(
     destination = destination,
     product = product,
 )
+
+data class OrderInputDTO(
+    val customer: String = "",
+    val destination: String = "",
+    val product: String = "",
+)
+
+fun OrderInputDTO.toOrder() = Order().also {
+    it.customer = customer
+    it.destination = destination
+    it.product = product
+}
