@@ -129,5 +129,7 @@ class MercadoLiteBootstrap(
         this.productId = productId
         this.unitPrice = unitPrice
         this.quantity = quantity
+        this.email = "${userName}@mail.com"
+        this.deliveryType = "Envío a domicilio"
     }
 }

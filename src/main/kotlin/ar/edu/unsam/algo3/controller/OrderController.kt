@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController
 
 
 @RestController
-@CrossOrigin(origins = ["http://localhost:5173"])
+@CrossOrigin(origins = ["http://localhost:5173", "http://localhost:5174"])
 class OrderController(private val orderService: OrderService) {
 
     @GetMapping("/pedidos")

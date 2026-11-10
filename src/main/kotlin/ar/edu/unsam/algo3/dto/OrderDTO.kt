@@ -17,6 +17,10 @@ data class OrderDTO(
     val quantity: Int,
     val date: LocalDate,
     val total: Double,
+    val thumbnail: String,
+    val email: String,
+    val phone: String,
+    val deliveryType: String,
 )
 
 fun Order.toDTO() = OrderDTO(
@@ -33,6 +37,10 @@ fun Order.toDTO() = OrderDTO(
     quantity = quantity,
     date = date,
     total = total(),
+    thumbnail = thumbnail,
+    email = email,
+    phone = phone,
+    deliveryType = deliveryType,
 )
 
 data class OrderInputDTO(
@@ -43,6 +51,10 @@ data class OrderInputDTO(
     val productId: Int = 0,
     val unitPrice: Double = 0.0,
     val quantity: Int = 0,
+    val thumbnail: String = "",
+    val email: String = "",
+    val phone: String = "",
+    val deliveryType: String = "",
 )
 
 fun OrderInputDTO.toOrder() = Order().also {
@@ -53,4 +65,8 @@ fun OrderInputDTO.toOrder() = Order().also {
     it.productId = productId
     it.unitPrice = unitPrice
     it.quantity = quantity
+    it.thumbnail = thumbnail
+    it.email = email
+    it.phone = phone
+    it.deliveryType = deliveryType
 }
