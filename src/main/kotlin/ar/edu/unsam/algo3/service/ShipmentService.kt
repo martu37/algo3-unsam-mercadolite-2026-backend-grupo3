@@ -29,6 +29,7 @@ class ShipmentService(
     fun create(data: ShipmentInputDTO): Shipment {
         val order = orderById(data.orderId)
         val shipment = data.toShipment(carrierByID(data.carrierId))
+        shipment.trackingNumber = order.trackingNumber
         shipment.validate()
         order.ship()
         shipmentRepository.add(shipment)
@@ -52,6 +53,7 @@ class ShipmentService(
         val updatedShipment = data.toShipment(carrierByID(data.carrierId)).also {
             it.id = existingShipment.id
             it.deliveredDate = existingShipment.deliveredDate
+            it.trackingNumber = existingShipment.trackingNumber
         }
         shipmentRepository.update(updatedShipment)
         return updatedShipment

@@ -62,7 +62,10 @@ class MercadoLiteBootstrap(
             delivered("Paula Giménez", "Corrientes, Corrientes", correoArgentino, today.minusDays(3), "Junín 1150", "Set de ollas"),
             shipment("Sofía Ledesma", "San Juan, San Juan", oca, today.minusDays(1), "Av. Libertador 950", "Teclado"),
             shipment("Lautaro Vega", "Resistencia, Chaco", urbano, today.plusDays(6), "Av. Sarmiento 600", "Parlante bluetooth"),
-        ).forEach { shipmentRepository.add(it) }
+        ).forEachIndexed { index, shipment ->
+            shipment.trackingNumber = "AR-" + (100001 + index)
+            shipmentRepository.add(shipment)
+        }
     }
 
     override fun afterPropertiesSet() {
