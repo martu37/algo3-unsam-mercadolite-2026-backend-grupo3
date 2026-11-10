@@ -9,6 +9,8 @@ class Order(override var id: Int = 0) : Identifiable {
     var customer: String = ""
     var destination: String = ""
     var product: String = ""
+    var status: OrderStatus = OrderStatus.PENDING
+        private set
 
     override fun validate() {
         if (customer.isBlank()) {
@@ -22,7 +24,25 @@ class Order(override var id: Int = 0) : Identifiable {
         }
 
     }
+
+    fun isPending() = status == OrderStatus.PENDING
+
+    fun ship(){
+        if(!isPending()){
+            throw BusinessException("Solo se puede enviar un pedido pendiente")
+        }
+        status = OrderStatus.SHIPPED
+    }
+
+    fun cancel() {
+        if (!isPending()) {
+            throw BusinessException("Solo se puede cancelar un pedido pendiente")
+        }
+        status = OrderStatus.CANCELED
+    }
+
     companion object {
         const val FIRST_TRACKING_NUMBER = 100260
     }
+
 }

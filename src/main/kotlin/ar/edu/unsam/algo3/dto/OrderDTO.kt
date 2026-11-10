@@ -8,6 +8,8 @@ data class OrderDTO(
     val customer: String,
     val destination: String,
     val product: String,
+    val status: String,
+    val statusDescription: String,
 )
 
 fun Order.toDTO() = OrderDTO(
@@ -16,6 +18,8 @@ fun Order.toDTO() = OrderDTO(
     customer = customer,
     destination = destination,
     product = product,
+    status = status.name,
+    statusDescription = status.description,
 )
 
 data class OrderInputDTO(

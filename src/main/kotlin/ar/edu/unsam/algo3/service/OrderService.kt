@@ -11,7 +11,7 @@ import org.uqbar.biblioteca.domain.NotFoundException
 class OrderService(
     val orderRepository: OrderRepository,
 ) {
-    fun orders(search: String?): List<Order> = orderRepository.search(search)
+    fun orders(search: String?): List<Order> = orderRepository.search(search).filter { it.isPending() }
     fun orderById(id: Int): Order =
         orderRepository.findById(id)
             ?: throw NotFoundException("No se encontró el pedido con id: $id")

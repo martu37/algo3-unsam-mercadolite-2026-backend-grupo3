@@ -28,7 +28,7 @@ class DashboardService(
         return DashboardSummary(
             date = today,
             counters = mapOf(
-                "pendingOrders" to orderRepository.search().size,
+                "pendingOrders" to orderRepository.search().count{ it.isPending() },
                 "inTransit" to shipmentRepository.countByStatus(ShipmentStatus.IN_TRANSIT, today),
                 "deliveredToday" to shipmentRepository.countDeliveredOn(today),
                 "delayed" to shipmentRepository.countByStatus(ShipmentStatus.DELAYED, today)
