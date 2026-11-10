@@ -15,6 +15,10 @@ class Order(override var id: Int = 0) : Identifiable {
     var unitPrice: Double = 0.0
     var quantity: Int = 0
     var date: LocalDate = LocalDate.now()
+    var thumbnail: String = ""
+    var email: String = ""
+    var phone: String = ""
+    var deliveryType: String = ""
     var status: OrderStatus = OrderStatus.PENDING
         private set
 
@@ -37,7 +41,9 @@ class Order(override var id: Int = 0) : Identifiable {
         if (unitPrice <= 0) {
             throw BusinessException("Se necesita el precio por unidad")
         }
-
+        if (email.isBlank()) {
+            throw BusinessException("Se necesita un email de contacto")
+        }
     }
 
     fun isPending() = status == OrderStatus.PENDING
