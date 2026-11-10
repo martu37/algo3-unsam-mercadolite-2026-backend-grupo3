@@ -21,4 +21,11 @@ class OrderService(
         orderRepository.add(order)
         return order
     }
+
+    fun cancel(id: Int): Order {
+        val order = orderById(id)
+        order.cancel()
+        orderRepository.update(order)
+        return order
+    }
 }

@@ -7,6 +7,7 @@ import ar.edu.unsam.algo3.service.OrderService
 import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.CrossOrigin
 import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.web.bind.annotation.PatchMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
@@ -31,4 +32,8 @@ class OrderController(private val orderService: OrderService) {
     @ResponseStatus(HttpStatus.CREATED)
     fun createOrder(@RequestBody data: OrderInputDTO): OrderDTO =
         orderService.create(data).toDTO()
+
+    @PatchMapping("/pedidos/{id}/cancelacion")
+    fun cancelOrder(@PathVariable id: Int): OrderDTO =
+        orderService.cancel(id).toDTO()
 }
