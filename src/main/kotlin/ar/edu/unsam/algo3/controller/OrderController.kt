@@ -36,4 +36,8 @@ class OrderController(private val orderService: OrderService) {
     @PatchMapping("/pedidos/{id}/cancelacion")
     fun cancelOrder(@PathVariable id: Int): OrderDTO =
         orderService.cancel(id).toDTO()
+
+    @GetMapping("/usuarios/{userName}/pedidos")
+    fun getOrderByUser(@PathVariable userName: String): List<OrderDTO> =
+        orderService.ordersOf(userName).map { it.toDTO() }
 }

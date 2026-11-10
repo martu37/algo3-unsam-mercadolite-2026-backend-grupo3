@@ -28,4 +28,7 @@ class OrderService(
         orderRepository.update(order)
         return order
     }
+
+    fun ordersOf(userName: String): List<Order> =
+        orderRepository.findByUser(userName)
 }
