@@ -8,7 +8,9 @@ import org.uqbar.biblioteca.domain.NotFoundException
 @Repository
 class CarrierRepository: BaseRepository<Carrier>() {
     override fun add(entity: Carrier) {
-        existsByName(entity.name)
+        if (existsByName(entity.name)) {
+            throw BusinessException("Ya existe un transportista con el nombre ${entity.name}")
+        }
         super.add(entity)
     }
 
