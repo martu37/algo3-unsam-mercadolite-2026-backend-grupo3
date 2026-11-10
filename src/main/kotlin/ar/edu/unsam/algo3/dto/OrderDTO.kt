@@ -1,6 +1,7 @@
 package ar.edu.unsam.algo3.dto
 
 import ar.edu.unsam.algo3.domain.Order
+import java.time.LocalDate
 
 data class OrderDTO(
     val id: Int,
@@ -10,6 +11,12 @@ data class OrderDTO(
     val product: String,
     val status: String,
     val statusDescription: String,
+    val userName: String,
+    val productId: Int,
+    val unitPrice: Double,
+    val quantity: Int,
+    val date: LocalDate,
+    val total: Double,
 )
 
 fun Order.toDTO() = OrderDTO(
@@ -20,16 +27,30 @@ fun Order.toDTO() = OrderDTO(
     product = product,
     status = status.name,
     statusDescription = status.description,
+    userName = userName,
+    productId = productId,
+    unitPrice = unitPrice,
+    quantity = quantity,
+    date = date,
+    total = total(),
 )
 
 data class OrderInputDTO(
     val customer: String = "",
     val destination: String = "",
     val product: String = "",
+    val userName: String = "",
+    val productId: Int = 0,
+    val unitPrice: Double = 0.0,
+    val quantity: Int = 0,
 )
 
 fun OrderInputDTO.toOrder() = Order().also {
     it.customer = customer
     it.destination = destination
     it.product = product
+    it.userName = userName
+    it.productId = productId
+    it.unitPrice = unitPrice
+    it.quantity = quantity
 }

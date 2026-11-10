@@ -94,12 +94,12 @@ class MercadoLiteBootstrap(
 
     fun createOrders() {
         listOf(
-            order("Rocío Benítez", "Villa Crespo, CABA", "Auriculares inalámbricos"),
-            order("Emiliano Cabrera", "Godoy Cruz, Mendoza", "Cafetera express"),
-            order("Florencia Ibáñez", "San Isidro, Bs. As.", "Zapatillas running"),
-            order( "Gonzalo Ríos", "Rafaela, Santa Fe", "Monitor 27\""),
-            order( "Malena Ferreyra", "Posadas, Misiones", "Set de mate"),
-            order( "Ignacio Peralta", "Río Cuarto, Córdoba", "Teclado mecánico"),
+            order("Rocío Benítez", "Villa Crespo, CABA", "Auriculares inalámbricos", "rocio", 1, 45000.0, 1),
+            order("Emiliano Cabrera", "Godoy Cruz, Mendoza", "Cafetera express", "rocio", 2, 43000.0, 1),
+            order("Florencia Ibáñez", "San Isidro, Bs. As.", "Zapatillas running", "rocio", 3, 23000.0, 2),
+            order( "Gonzalo Ríos", "Rafaela, Santa Fe", "Monitor 27\"", "alma", 4, 12000.0, 1),
+            order( "Malena Ferreyra", "Posadas, Misiones", "Set de mate", "alma", 5, 4500.0,3),
+            order( "Ignacio Peralta", "Río Cuarto, Córdoba", "Teclado mecánico", "pepe", 6, 50000.0, 1),
 
         ).forEach { orderRepository.add(it) }
     }
@@ -108,9 +108,17 @@ class MercadoLiteBootstrap(
         customer: String,
         destination: String,
         product: String,
+        userName: String,
+        productId: Int,
+        unitPrice: Double,
+        quantity: Int,
     ) = Order().apply {
         this.customer = customer
         this.destination = destination
         this.product = product
+        this.userName = userName
+        this.productId = productId
+        this.unitPrice = unitPrice
+        this.quantity = quantity
     }
 }
