@@ -40,6 +40,12 @@ class Shipment(override var id: Int = 0): Identifiable {
         deliveredDate = date
     }
 
+    fun validateFutureArrivalDate(today: LocalDate) {
+        if (!arrivalDate.isAfter(today)) {
+            throw BusinessException("La fecha estimada de entrega debe ser futura")
+        }
+    }
+
     override fun validate() {
         if (trackingNumber.isBlank()) {
             throw BusinessException("Se necesita el numero de pedido")
