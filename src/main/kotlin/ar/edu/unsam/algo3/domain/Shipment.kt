@@ -51,5 +51,11 @@ class Shipment(override var id: Int = 0): Identifiable {
         if (carrier == null){
             throw BusinessException("Se debe asignar un transportista")
         }
+        if (address.isBlank()){
+            throw BusinessException("Se debe asignar una direccion")
+        }
+        if (product.isBlank()){
+            throw BusinessException("Se necesita un producto")
+        }
     }
 }

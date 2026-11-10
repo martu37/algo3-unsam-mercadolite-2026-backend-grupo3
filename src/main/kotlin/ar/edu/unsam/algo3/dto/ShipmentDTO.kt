@@ -38,6 +38,8 @@ data class ShipmentInputDTO(
     val carrierId: Int = 0,
     val arrivalDate: LocalDate = LocalDate.now(),
     val orderId: Int = 0,
+    val address: String = "",
+    val product: String = "",
 )
 
 fun ShipmentInputDTO.toShipment(carrier: Carrier)= Shipment().also {
@@ -45,6 +47,8 @@ fun ShipmentInputDTO.toShipment(carrier: Carrier)= Shipment().also {
     it.destination = this.destination
     it.carrier = carrier
     it.arrivalDate = this.arrivalDate
+    it.address = this.address
+    it.product = this.product
 }
 
 class ShipmentPageDTO(
