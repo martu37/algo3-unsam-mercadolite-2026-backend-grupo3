@@ -47,5 +47,7 @@ class ShipmentRepository: BaseRepository<Shipment>() {
     private fun matching(search: String?, status: ShipmentStatus?, today: LocalDate): List<Shipment> =
         search(search).filter {status == null || it.currentStatus(today) == status }
 
+    fun existsByCarrier(carrierId: Int): Boolean =
+        entities.any { it.carrier?.id == carrierId }
 
 }

@@ -31,6 +31,7 @@ class ShipmentService(
         val shipment = data.toShipment(carrierByID(data.carrierId))
         shipment.trackingNumber = order.trackingNumber
         shipment.validate()
+        shipment.validateFutureArrivalDate(LocalDate.now())
         order.ship()
         shipmentRepository.add(shipment)
         orderRepository.update(order)
@@ -54,6 +55,9 @@ class ShipmentService(
             it.id = existingShipment.id
             it.deliveredDate = existingShipment.deliveredDate
             it.trackingNumber = existingShipment.trackingNumber
+        }
+        if (updatedShipment.arrivalDate != existingShipment.arrivalDate) {
+            updatedShipment.validateFutureArrivalDate(LocalDate.now())
         }
         shipmentRepository.update(updatedShipment)
         return updatedShipment
