@@ -8,7 +8,7 @@ import java.time.LocalDate
 @Repository
 class ShipmentRepository: BaseRepository<Shipment>() {
     override fun filterMatches(text: String): List<Shipment> {
-        val clients = this.entities.filter { it.client.lowercase().contains(text.trim().lowercase()) }
+        val clients = this.entities.filter { it.customer.lowercase().contains(text.trim().lowercase()) }
         return clients.ifEmpty { searchByTrackingNumber(text)
         }
     }
