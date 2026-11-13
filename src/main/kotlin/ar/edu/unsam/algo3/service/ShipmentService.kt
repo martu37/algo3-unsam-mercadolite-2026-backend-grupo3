@@ -29,6 +29,7 @@ class ShipmentService(
     fun create(data: ShipmentInputDTO): Shipment {
         val shipment = data.toShipment(orderById(data.orderId),carrierByID(data.carrierId))
         shipment.validate()
+        shipment.validateFutureArrivalDate(LocalDate.now())
         shipment.order.ship()
         shipmentRepository.add(shipment)
         orderRepository.update(shipment.order)
@@ -48,8 +49,12 @@ class ShipmentService(
 
     fun update(id: Int, data: ShipmentInputDTO): Shipment {
         val shipment = shipmentById(id)
+        val dateChanged = data.arrivalDate != shipment.arrivalDate
         shipment.carrier = carrierByID(data.carrierId)
         shipment.arrivalDate = data.arrivalDate
+        if (dateChanged) {                                             
+            shipment.validateFutureArrivalDate(LocalDate.now())         
+        }                                                               
         shipmentRepository.update(shipment)
         return shipment
     }

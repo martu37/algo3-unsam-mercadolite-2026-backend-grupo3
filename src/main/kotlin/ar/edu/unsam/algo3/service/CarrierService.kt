@@ -1,15 +1,17 @@
 package ar.edu.unsam.algo3.service
 
 import ar.edu.unsam.algo3.domain.Carrier
-import ar.edu.unsam.algo3.dto.CarrierDTO
-import ar.edu.unsam.algo3.dto.toDTO
 import ar.edu.unsam.algo3.repository.CarrierRepository
+import ar.edu.unsam.algo3.repository.ShipmentRepository
 import org.springframework.stereotype.Service
 import org.uqbar.biblioteca.domain.NotFoundException
+import org.uqbar.biblioteca.domain.BusinessException
+
 
 @Service
 class CarrierService (
-    val carrierRepository: CarrierRepository
+    val carrierRepository: CarrierRepository,
+    val shipmentRepository: ShipmentRepository,
 ){
     fun getCarriers(text: String?,offset: Int, limit: Int): List<Carrier> =
         carrierRepository.getPaginated(text,offset, limit)
@@ -23,7 +25,12 @@ class CarrierService (
         }
     }
 
-    fun delete(id: Int) = carrierRepository.delete(id)
+    fun delete(id: Int) {
+        if (shipmentRepository.existsByCarrier(id)) {
+            throw BusinessException("No se puede eliminar un transportista con envíos asignados")
+        }
+        carrierRepository.delete(id)
+    }
 
     fun update(carrier: Carrier): Carrier{
         carrier.validate()
@@ -39,6 +46,6 @@ class CarrierService (
 
     fun getById(id: Int): Carrier {
         return carrierRepository.findById(id)
-            ?: throw NotFoundException("no se encontraro al transportista $id")
+            ?: throw NotFoundException("No se encontro al transportista $id")
     }
 }
