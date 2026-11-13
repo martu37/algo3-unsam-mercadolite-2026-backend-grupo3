@@ -27,14 +27,12 @@ class ShipmentService(
         shipmentRepository.search(searchParam)
 
     fun create(data: ShipmentInputDTO): Shipment {
-        val order = orderById(data.orderId)
-        val shipment = data.toShipment(carrierByID(data.carrierId))
-        shipment.trackingNumber = order.trackingNumber
+        val shipment = data.toShipment(orderById(data.orderId),carrierByID(data.carrierId))
         shipment.validate()
         shipment.validateFutureArrivalDate(LocalDate.now())
-        order.ship()
+        shipment.order.ship()
         shipmentRepository.add(shipment)
-        orderRepository.update(order)
+        orderRepository.update(shipment.order)
         return shipment
     }
 
@@ -50,17 +48,15 @@ class ShipmentService(
     }
 
     fun update(id: Int, data: ShipmentInputDTO): Shipment {
-        val existingShipment = shipmentById(id)
-        val updatedShipment = data.toShipment(carrierByID(data.carrierId)).also {
-            it.id = existingShipment.id
-            it.deliveredDate = existingShipment.deliveredDate
-            it.trackingNumber = existingShipment.trackingNumber
-        }
-        if (updatedShipment.arrivalDate != existingShipment.arrivalDate) {
-            updatedShipment.validateFutureArrivalDate(LocalDate.now())
-        }
-        shipmentRepository.update(updatedShipment)
-        return updatedShipment
+        val shipment = shipmentById(id)
+        val dateChanged = data.arrivalDate != shipment.arrivalDate
+        shipment.carrier = carrierByID(data.carrierId)
+        shipment.arrivalDate = data.arrivalDate
+        if (dateChanged) {                                             
+            shipment.validateFutureArrivalDate(LocalDate.now())         
+        }                                                               
+        shipmentRepository.update(shipment)
+        return shipment
     }
 
     fun page(search: String?, status: ShipmentStatus?, page: Int, size: Int):
