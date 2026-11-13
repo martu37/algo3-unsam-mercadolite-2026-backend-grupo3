@@ -13,4 +13,7 @@ class OrderRepository: BaseRepository<Order>() {
     }
     fun findByUser(userName: String): List<Order> =
         entities.filter { it.userName.equals(userName, ignoreCase = true) }
+
+    override fun statusFilter(list: List<Order>, status: Enum<*>?): List<Order> =
+        list.filter { it.status == status || status == null }
 }

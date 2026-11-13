@@ -14,7 +14,7 @@ class CarrierService (
     val shipmentRepository: ShipmentRepository,
 ){
     fun getCarriers(text: String?,offset: Int, limit: Int): List<Carrier> =
-        carrierRepository.getPaginated(text,offset, limit)
+        carrierRepository.getPaginated(text,offset = offset, limit = limit)
 
     fun search(text: String = ""): List<Carrier> {
         val searchedList = this.carrierRepository.search(text)

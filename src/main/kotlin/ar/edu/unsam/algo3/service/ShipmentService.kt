@@ -61,7 +61,7 @@ class ShipmentService(
 
     fun page(search: String?, status: ShipmentStatus?, page: Int, size: Int):
             List<Shipment> =
-            shipmentRepository.findPage(search, status, LocalDate.now(), offset = (page - 1) * size, limit = size)
+            shipmentRepository.getPaginated(search,status = status, offset = (page - 1) * size, limit = size)
 
     fun totalPages(search: String?, status: ShipmentStatus?, size: Int): Int =
         maxOf(1, (shipmentRepository.count(search, status, LocalDate.now()) + size -1) / size)

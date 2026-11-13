@@ -25,4 +25,7 @@ class CarrierRepository: BaseRepository<Carrier>() {
             it.name.lowercase().contains(text.trim().lowercase())
         }
     }
+
+    override fun statusFilter(list: List<Carrier>, status: Enum<*>?): List<Carrier> =
+        list.filter { it.currentStatus() == status || status == null }
 }

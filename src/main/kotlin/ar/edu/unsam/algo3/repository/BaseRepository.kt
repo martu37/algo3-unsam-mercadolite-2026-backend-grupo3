@@ -41,16 +41,19 @@ abstract class BaseRepository<T : Identifiable> {
         this.entities.removeIf { it.id == id }
     }
 
-    fun search(text: String? = null): List<T> {
+    fun search(text: String? = null, status: Enum<*>? = null): List<T> {
         if (text.isNullOrBlank()) return this.entities.toList()
-        return filterMatches(text)
+        val filteredList = filterMatches(text)
+        return this.statusFilter(filteredList,status)
     }
 
     protected abstract fun filterMatches(text: String): List<T>
 
-    fun getPaginated(text: String?,offset: Int, limit: Int): List<T> {
-        return this.search(text)
+    fun getPaginated(text: String? = null,status: Enum<*>? = null,offset: Int, limit: Int): List<T> {
+        return this.search(text, status)
             .drop(offset)
             .take(limit)
     }
+
+    abstract fun statusFilter(list: List<T>,status: Enum<*>?): List<T>
 }
