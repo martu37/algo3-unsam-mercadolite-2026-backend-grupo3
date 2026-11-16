@@ -21,11 +21,14 @@ import org.springframework.web.bind.annotation.RestController
 @RestController
 @CrossOrigin(origins= ["http://localhost:5173"])
 class ShipmentController(private val shipmentService: ShipmentService) {
+    companion object {
+        private const val DEFAULT_PAGE_AMOUNT = "10"
+    }
 
     @GetMapping("/envios")
     fun getShipments(
         @RequestParam(defaultValue = "1") page: Int,
-        @RequestParam(defaultValue = "10") size: Int,
+        @RequestParam(defaultValue = DEFAULT_PAGE_AMOUNT) size: Int,
         @RequestParam(required = false) searchParam: String?,
         @RequestParam(required = false) status: ShipmentStatus?,
     ) = ShipmentPageDTO(

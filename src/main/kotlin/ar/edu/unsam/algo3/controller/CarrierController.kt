@@ -27,6 +27,10 @@ import org.uqbar.biblioteca.domain.NotFoundException
 @RestController
 @CrossOrigin(origins = ["http://localhost:5173"])
 class CarrierController(private val carrierService: CarrierService) {
+    companion object {
+        private const val DEFAULT_PAGE_AMOUNT = "10"
+    }
+
     @GetMapping("/transportistas/{id}")
     fun getCarrierById(@PathVariable id: Int): CarrierDTO {
         return carrierService.getById(id).toDTO()
@@ -46,7 +50,7 @@ class CarrierController(private val carrierService: CarrierService) {
     fun getCarriers(
         @RequestParam(required = false) text: String?,
         @RequestParam(defaultValue = "0") offset: Int,
-        @RequestParam(defaultValue = "10") limit: Int
+        @RequestParam(defaultValue = DEFAULT_PAGE_AMOUNT) limit: Int
     ): List<CarrierDTO> {
         return carrierService.getCarriers(text, offset, limit).map { it.toDTO() }
     }
