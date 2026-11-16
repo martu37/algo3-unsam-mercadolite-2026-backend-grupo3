@@ -32,14 +32,14 @@ class UpcomingDeliveryDTO{
 
 fun Shipment.toDelayedDTO(today: LocalDate): DelayedShipmentDTO = DelayedShipmentDTO().also {
     it.trackingNumber = this.trackingNumber
-    it.customer = this.client
+    it.customer = this.customer
     it.city = this.destination
     it.daysDelayed = this.daysDelayed(today)
 }
 
 fun Shipment.toUpcomingDTO(): UpcomingDeliveryDTO = UpcomingDeliveryDTO().also {
     it.trackingNumber = this.trackingNumber
-    it.customer = this.client
+    it.customer = this.customer
     it.city = this.destination
     it.estimatedDate = this.arrivalDate
 }
