@@ -25,7 +25,8 @@ abstract class BaseRepository<T : Identifiable> {
     fun update(entity: T) {
         entity.validate()
         this.existsById(entity.id)
-        this.entities[entity.id] = entity
+        val index = this.entities.indexOfFirst { it.id == entity.id }
+        this.entities[index] = entity
     }
 
     fun findById(id: Int): T? {
