@@ -42,8 +42,12 @@ abstract class BaseRepository<T : Identifiable> {
     }
 
     fun search(text: String? = null, status: Enum<*>? = null): List<T> {
-        if (text.isNullOrBlank()) return this.entities.toList()
-        val filteredList = filterMatches(text)
+        var filteredList: List<T>
+        if (text.isNullOrBlank()) {
+            filteredList = this.entities.toList()
+        } else {
+            filteredList = filterMatches(text)
+        }
         return this.statusFilter(filteredList,status)
     }
 
