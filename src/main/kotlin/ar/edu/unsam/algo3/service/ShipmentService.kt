@@ -23,9 +23,6 @@ class ShipmentService(
         shipmentRepository.findById(id)
             ?: throw NotFoundException("No se encontró el envío con id: $id")
 
-    fun shipments(searchParam: String?): List<Shipment> =
-        shipmentRepository.search(searchParam)
-
     fun create(data: ShipmentInputDTO): Shipment {
         val shipment = data.toShipment(orderById(data.orderId),carrierByID(data.carrierId))
         shipment.validate()
@@ -61,7 +58,7 @@ class ShipmentService(
 
     fun page(search: String?, status: ShipmentStatus?, page: Int, size: Int):
             List<Shipment> =
-            shipmentRepository.findPage(search, status, LocalDate.now(), offset = (page - 1) * size, limit = size)
+            shipmentRepository.getPaginated(search,status = status, offset = (page - 1) * size, limit = size)
 
     fun totalPages(search: String?, status: ShipmentStatus?, size: Int): Int =
         maxOf(1, (shipmentRepository.count(search, status, LocalDate.now()) + size -1) / size)

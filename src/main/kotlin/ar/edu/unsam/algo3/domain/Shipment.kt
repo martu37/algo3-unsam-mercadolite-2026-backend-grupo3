@@ -32,10 +32,13 @@ class Shipment(val order: Order, override var id: Int = 0): Identifiable {
         if (isDelayed(today)) ChronoUnit.DAYS.between(arrivalDate, today) else 0
 
 
-    fun currentStatus(today: LocalDate) = when {
-        isDelivered() -> ShipmentStatus.DELIVERED
-        isDelayed(today) -> ShipmentStatus.DELAYED
-        else -> ShipmentStatus.IN_TRANSIT
+    fun currentStatus(): ShipmentStatus {
+        val today = LocalDate.now()
+        return when {
+            isDelivered() -> ShipmentStatus.DELIVERED
+            isDelayed(today) -> ShipmentStatus.DELAYED
+            else -> ShipmentStatus.IN_TRANSIT
+        }
     }
 
     fun deliver(date: LocalDate) {

@@ -68,4 +68,7 @@ class Order(override var id: Int = 0) : Identifiable {
         status = OrderStatus.CANCELED
     }
 
+    fun currentStatus(): OrderStatus =
+        status
+
 }

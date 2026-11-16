@@ -27,4 +27,6 @@ class Carrier(
     companion object {
         private val PHONE_REGEX = Regex("^\\+?[\\d\\s()-]{6,20}$")
     }
+
+    fun currentStatus(): CarrierStatus = carrierStatus
 }
