@@ -1,8 +1,9 @@
 package ar.edu.unsam.algo3.repository
 
+import org.uqbar.biblioteca.domain.BusinessException
 import org.uqbar.biblioteca.domain.NotFoundException
 
-interface Identifiable {
+interface Identifiable{
     var id: Int
     fun validate()
 }
@@ -12,32 +13,32 @@ abstract class BaseRepository<T : Identifiable> {
     private var nextID: Int = 1
 
     open fun add(entity: T){
-        if (entity.id == 0) {
+        if (entity.id != 0) {
+            throw BusinessException("Ya existe una entidad con el id ${entity.id}")
+        }
         entity.validate()
         entity.id = nextID
-        nextID++
         this.entities.add(entity)
-        }
+        nextID++
     }
 
     fun update(entity: T) {
         entity.validate()
-        val index = this.entities.indexOfFirst { it.id == entity.id }
-        if (index >= 0) {
-            this.entities[index] = entity
-        } else {
-            throw NotFoundException("No se encontro el objeto a actualizar")
-        }
+        this.existsById(entity.id)
+        this.entities[entity.id] = entity
     }
 
     fun findById(id: Int): T? {
         return this.entities.find { it.id == id }
     }
 
-    fun delete(id: Int) {
+    fun existsById(id: Int) {
         if (this.findById(id) == null) {
             throw NotFoundException("No se encontro el objeto a eliminar")
         }
+    }
+
+    fun delete(id: Int) {
         this.entities.removeIf { it.id == id }
     }
 

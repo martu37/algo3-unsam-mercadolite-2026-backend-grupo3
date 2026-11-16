@@ -23,9 +23,6 @@ class ShipmentService(
         shipmentRepository.findById(id)
             ?: throw NotFoundException("No se encontró el envío con id: $id")
 
-    fun shipments(searchParam: String?): List<Shipment> =
-        shipmentRepository.search(searchParam)
-
     fun create(data: ShipmentInputDTO): Shipment {
         val order = orderById(data.orderId)
         val shipment = data.toShipment(carrierByID(data.carrierId))
