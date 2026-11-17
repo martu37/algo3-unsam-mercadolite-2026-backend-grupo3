@@ -55,6 +55,7 @@ class ShipmentService(
             it.deliveredDate = existingShipment.deliveredDate
             it.trackingNumber = existingShipment.trackingNumber
         }
+        updatedShipment.validate()
         shipmentRepository.update(updatedShipment)
         return updatedShipment
     }
