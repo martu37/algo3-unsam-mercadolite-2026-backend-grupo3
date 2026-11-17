@@ -1,5 +1,6 @@
 package ar.edu.unsam.algo3.repository
 
+import ar.edu.unsam.algo3.dto.PageResponse
 import org.uqbar.biblioteca.domain.BusinessException
 import org.uqbar.biblioteca.domain.NotFoundException
 
@@ -59,6 +60,21 @@ abstract class BaseRepository<T : Identifiable> {
         return this.search(text, status)
             .drop(offset)
             .take(limit)
+    }
+
+    fun findPage(text: String? = null, status: Enum<*>? = null, page: Int, size: Int): PageResponse<T> {
+        if (page < 1 || size < 1){
+            throw BusinessException("La página y el tamaño deben ser mayores a 0")
+        }
+        val matches = search(text, status)
+        val totalElements = matches.size.toLong()
+        return PageResponse(
+            content = matches.drop((page - 1 ) * size).take(size),
+            page = page,
+            size = size,
+            totalElements = totalElements,
+            totalPages = maxOf(1, (totalElements + size - 1) / size).toInt()
+        )
     }
 
     abstract fun statusFilter(list: List<T>,status: Enum<*>?): List<T>
