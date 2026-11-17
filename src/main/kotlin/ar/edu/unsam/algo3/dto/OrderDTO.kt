@@ -8,6 +8,7 @@ data class OrderDTO(
     val trackingNumber: String,
     val customer: String,
     val destination: String,
+    val address: String,
     val product: String,
     val status: String,
     val statusDescription: String,
@@ -28,6 +29,7 @@ fun Order.toDTO() = OrderDTO(
     trackingNumber = trackingNumber,
     customer = customer,
     destination = destination,
+    address = address,
     product = product,
     status = status.name,
     statusDescription = status.description,
@@ -46,6 +48,7 @@ fun Order.toDTO() = OrderDTO(
 data class OrderInputDTO(
     val customer: String = "",
     val destination: String = "",
+    val address: String = "",
     val product: String = "",
     val userName: String = "",
     val productId: Int = 0,
@@ -60,6 +63,7 @@ data class OrderInputDTO(
 fun OrderInputDTO.toOrder() = Order().also {
     it.customer = customer
     it.destination = destination
+    it.address = address
     it.product = product
     it.userName = userName
     it.productId = productId

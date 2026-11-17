@@ -6,9 +6,10 @@ import java.time.LocalDate
 
 class Order(override var id: Int = 0) : Identifiable {
     val trackingNumber: String
-        get() = "AR-" + (FIRST_TRACKING_NUMBER + id - 1)
+        get() = "AR-" + id.toString().padStart(6, '0')
     var customer: String = ""
     var destination: String = ""
+    var address: String = ""
     var product: String = ""
     var userName: String = ""
     var productId: Int = 0
@@ -27,7 +28,10 @@ class Order(override var id: Int = 0) : Identifiable {
             throw BusinessException("Se necesita un nombre de cliente")
         }
         if (destination.isBlank()) {
-            throw BusinessException("Se necesita un destino")
+            throw BusinessException("Se necesita una localidad")
+        }
+        if (address.isBlank()) {
+            throw BusinessException("Se necesita la dirección")
         }
         if (product.isBlank()) {
             throw BusinessException("Se necesita un producto")
@@ -64,8 +68,7 @@ class Order(override var id: Int = 0) : Identifiable {
         status = OrderStatus.CANCELED
     }
 
-    companion object {
-        const val FIRST_TRACKING_NUMBER = 100260
-    }
+    fun currentStatus(): OrderStatus =
+        status
 
 }

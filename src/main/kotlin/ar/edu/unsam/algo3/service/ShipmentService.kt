@@ -23,17 +23,13 @@ class ShipmentService(
         shipmentRepository.findById(id)
             ?: throw NotFoundException("No se encontró el envío con id: $id")
 
-    fun shipments(searchParam: String?): List<Shipment> =
-        shipmentRepository.search(searchParam)
-
     fun create(data: ShipmentInputDTO): Shipment {
-        val order = orderById(data.orderId)
-        val shipment = data.toShipment(carrierByID(data.carrierId))
-        shipment.trackingNumber = order.trackingNumber
+        val shipment = data.toShipment(orderById(data.orderId),carrierByID(data.carrierId))
         shipment.validate()
-        order.ship()
+        shipment.validateFutureArrivalDate(LocalDate.now())
+        shipment.order.ship()
         shipmentRepository.add(shipment)
-        orderRepository.update(order)
+        orderRepository.update(shipment.order)
         return shipment
     }
 
@@ -49,20 +45,20 @@ class ShipmentService(
     }
 
     fun update(id: Int, data: ShipmentInputDTO): Shipment {
-        val existingShipment = shipmentById(id)
-        val updatedShipment = data.toShipment(carrierByID(data.carrierId)).also {
-            it.id = existingShipment.id
-            it.deliveredDate = existingShipment.deliveredDate
-            it.trackingNumber = existingShipment.trackingNumber
-        }
-        updatedShipment.validate()
-        shipmentRepository.update(updatedShipment)
-        return updatedShipment
+        val shipment = shipmentById(id)
+        val dateChanged = data.arrivalDate != shipment.arrivalDate
+        shipment.carrier = carrierByID(data.carrierId)
+        shipment.arrivalDate = data.arrivalDate
+        if (dateChanged) {                                             
+            shipment.validateFutureArrivalDate(LocalDate.now())         
+        }                                                               
+        shipmentRepository.update(shipment)
+        return shipment
     }
 
     fun page(search: String?, status: ShipmentStatus?, page: Int, size: Int):
             List<Shipment> =
-            shipmentRepository.findPage(search, status, LocalDate.now(), offset = (page - 1) * size, limit = size)
+            shipmentRepository.getPaginated(search,status = status, offset = (page - 1) * size, limit = size)
 
     fun totalPages(search: String?, status: ShipmentStatus?, size: Int): Int =
         maxOf(1, (shipmentRepository.count(search, status, LocalDate.now()) + size -1) / size)
