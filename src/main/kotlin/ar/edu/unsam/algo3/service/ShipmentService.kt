@@ -4,6 +4,7 @@ import ar.edu.unsam.algo3.domain.Carrier
 import ar.edu.unsam.algo3.domain.Order
 import ar.edu.unsam.algo3.domain.Shipment
 import ar.edu.unsam.algo3.domain.ShipmentStatus
+import ar.edu.unsam.algo3.dto.PageResponse
 import ar.edu.unsam.algo3.dto.ShipmentInputDTO
 import ar.edu.unsam.algo3.dto.toShipment
 import ar.edu.unsam.algo3.repository.CarrierRepository
@@ -56,12 +57,8 @@ class ShipmentService(
         return shipment
     }
 
-    fun page(search: String?, status: ShipmentStatus?, page: Int, size: Int):
-            List<Shipment> =
-            shipmentRepository.getPaginated(search,status = status, offset = (page - 1) * size, limit = size)
-
-    fun totalPages(search: String?, status: ShipmentStatus?, size: Int): Int =
-        maxOf(1, (shipmentRepository.count(search, status, LocalDate.now()) + size -1) / size)
+    fun page(search: String?, status: ShipmentStatus?, page: Int, size: Int): PageResponse<Shipment> =
+        shipmentRepository.findPage(search, status, page, size)
 
     private fun orderById(id: Int): Order =
             orderRepository.findById(id)

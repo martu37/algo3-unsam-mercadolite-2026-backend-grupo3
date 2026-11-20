@@ -33,8 +33,8 @@ class DashboardService(
                 "deliveredToday" to shipmentRepository.countDeliveredOn(today),
                 "delayed" to shipmentRepository.countByStatus(ShipmentStatus.DELAYED, today)
             ),
-            delayedShipments = shipmentRepository.getPaginated(status = ShipmentStatus.DELAYED, limit = MAX_LIST_ITEMS, offset = 0),
-            upcomingDeliveries = shipmentRepository.getPaginated(status = ShipmentStatus.IN_TRANSIT, limit = MAX_LIST_ITEMS, offset = 0)
+            delayedShipments = shipmentRepository.findPage(status = ShipmentStatus.DELAYED, page = 1, size = MAX_LIST_ITEMS).content,
+            upcomingDeliveries = shipmentRepository.findPage(status = ShipmentStatus.IN_TRANSIT, page = 1 , size = MAX_LIST_ITEMS).content
             )
         }
 

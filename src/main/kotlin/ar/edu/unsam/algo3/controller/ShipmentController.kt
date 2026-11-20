@@ -1,6 +1,7 @@
 package ar.edu.unsam.algo3.controller
 
 import ar.edu.unsam.algo3.domain.ShipmentStatus
+import ar.edu.unsam.algo3.dto.PageResponse
 import ar.edu.unsam.algo3.dto.ShipmentDTO
 import ar.edu.unsam.algo3.dto.ShipmentInputDTO
 import ar.edu.unsam.algo3.dto.ShipmentPageDTO
@@ -31,11 +32,9 @@ class ShipmentController(private val shipmentService: ShipmentService) {
         @RequestParam(defaultValue = DEFAULT_PAGE_AMOUNT) size: Int,
         @RequestParam(required = false) searchParam: String?,
         @RequestParam(required = false) status: ShipmentStatus?,
-    ) = ShipmentPageDTO(
-        items = shipmentService.page(searchParam, status, page, size).map { it.toDTO() },
-        page = page,
-        totalPages = shipmentService.totalPages(searchParam, status, size),
-    )
+    ): PageResponse<ShipmentDTO> =
+        shipmentService.page(searchParam, status, page, size).map { it.toDTO() }
+
 
     @GetMapping("/envios/{id}")
     fun getShipmentById(@PathVariable id:Int): ShipmentDTO =
