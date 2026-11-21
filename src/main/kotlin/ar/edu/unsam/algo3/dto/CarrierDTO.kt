@@ -2,7 +2,6 @@ package ar.edu.unsam.algo3.dto
 
 import ar.edu.unsam.algo3.domain.Carrier
 import ar.edu.unsam.algo3.domain.CarrierStatus
-import org.springframework.http.ResponseEntity.status
 import org.uqbar.biblioteca.domain.BusinessException
 
 data class CarrierDTO(
@@ -24,12 +23,13 @@ fun Carrier.toDTO() = CarrierDTO(
 )
 
 fun CarrierDTO.toCarrier() = Carrier(
-    id = id,
     name = name,
     phone = phone,
     coverage = coverage,
     carrierStatus = toCarrierStatus(status)
-)
+).apply {
+    id = this@toCarrier.id
+}
 
 fun CarrierStatus.toDTO() = EstadoDTO(
     value = name,

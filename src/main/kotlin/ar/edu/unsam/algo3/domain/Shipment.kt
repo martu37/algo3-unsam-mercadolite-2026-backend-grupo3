@@ -1,11 +1,10 @@
 package ar.edu.unsam.algo3.domain
 
-import ar.edu.unsam.algo3.repository.Identifiable
 import org.uqbar.biblioteca.domain.BusinessException
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
-class Shipment(val order: Order, override var id: Int = 0): Identifiable {
+class Shipment(val order: Order): Identifiable() {
     val trackingNumber: String
         get() = order.trackingNumber
     val customer: String
@@ -60,4 +59,9 @@ class Shipment(val order: Order, override var id: Int = 0): Identifiable {
         }
     }
 
+    override fun matchesSearchQuery(query: String): Boolean =
+        customer.lowercase().contains(query.trim().lowercase()) || trackingNumber.lowercase().contains(query.trim().lowercase())
+
+    override fun matchesStatus(status: Enum<*>?): Boolean =
+        currentStatus() == status || status == null
 }

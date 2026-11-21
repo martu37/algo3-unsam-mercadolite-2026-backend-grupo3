@@ -1,13 +1,9 @@
 package ar.edu.unsam.algo3.repository
 
+import ar.edu.unsam.algo3.domain.Identifiable
 import ar.edu.unsam.algo3.dto.PageResponse
 import org.uqbar.biblioteca.domain.BusinessException
 import org.uqbar.biblioteca.domain.NotFoundException
-
-interface Identifiable{
-    var id: Int
-    fun validate()
-}
 
 abstract class BaseRepository<T : Identifiable> {
     protected val entities: MutableList<T> = mutableListOf<T>()
@@ -44,17 +40,18 @@ abstract class BaseRepository<T : Identifiable> {
         this.entities.removeIf { it.id == id }
     }
 
-    fun search(text: String? = null, status: Enum<*>? = null): List<T> {
+    open fun search(text: String? = null, status: Enum<*>? = null): List<T> {
         var filteredList: List<T>
         if (text.isNullOrBlank()) {
             filteredList = this.entities.toList()
         } else {
-            filteredList = filterMatches(text)
+            filteredList = searchQuery(text)
         }
-        return this.statusFilter(filteredList,status)
+        return filteredList.filter { it.matchesStatus(status) }
     }
 
-    protected abstract fun filterMatches(text: String): List<T>
+    private fun searchQuery(query: String): List<T> =
+        this.entities.filter { it.matchesSearchQuery(query) }
 
     fun getPaginated(text: String? = null,status: Enum<*>? = null,offset: Int, limit: Int): List<T> {
         return this.search(text, status)
@@ -76,6 +73,4 @@ abstract class BaseRepository<T : Identifiable> {
             totalPages = maxOf(1, (totalElements + size - 1) / size).toInt()
         )
     }
-
-    abstract fun statusFilter(list: List<T>,status: Enum<*>?): List<T>
 }
