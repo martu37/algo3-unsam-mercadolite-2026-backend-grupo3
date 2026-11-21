@@ -10,7 +10,6 @@ import ar.edu.unsam.algo3.repository.CarrierRepository
 import ar.edu.unsam.algo3.service.CarrierService
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
-import org.springframework.web.bind.annotation.CrossOrigin
 import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
@@ -25,7 +24,6 @@ import org.uqbar.biblioteca.domain.NotFoundException
 
 
 @RestController
-@CrossOrigin(origins = ["http://localhost:5173"])
 class CarrierController(private val carrierService: CarrierService) {
     companion object {
         private const val DEFAULT_PAGE_AMOUNT = "10"

@@ -4,11 +4,9 @@ import ar.edu.unsam.algo3.domain.ShipmentStatus
 import ar.edu.unsam.algo3.dto.PageResponse
 import ar.edu.unsam.algo3.dto.ShipmentDTO
 import ar.edu.unsam.algo3.dto.ShipmentInputDTO
-import ar.edu.unsam.algo3.dto.ShipmentPageDTO
 import ar.edu.unsam.algo3.dto.toDTO
 import ar.edu.unsam.algo3.service.ShipmentService
 import org.springframework.http.HttpStatus
-import org.springframework.web.bind.annotation.CrossOrigin
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PatchMapping
 import org.springframework.web.bind.annotation.PathVariable
@@ -20,7 +18,6 @@ import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestController
 
 @RestController
-@CrossOrigin(origins= ["http://localhost:5173"])
 class ShipmentController(private val shipmentService: ShipmentService) {
     companion object {
         private const val DEFAULT_PAGE_AMOUNT = "10"
@@ -37,8 +34,8 @@ class ShipmentController(private val shipmentService: ShipmentService) {
 
 
     @GetMapping("/envios/{id}")
-    fun getShipmentById(@PathVariable id:Int): ShipmentDTO =
-         shipmentService.shipmentById(id).toDTO()
+    fun getShipmentById(@PathVariable id: Int): ShipmentDTO =
+        shipmentService.shipmentById(id).toDTO()
 
 
     @PostMapping("/envios")
@@ -47,7 +44,7 @@ class ShipmentController(private val shipmentService: ShipmentService) {
         shipmentService.create(data).toDTO()
 
     @PatchMapping("envios/{id}/entrega")
-    fun deliverShipment(@PathVariable id:Int): ShipmentDTO =
+    fun deliverShipment(@PathVariable id: Int): ShipmentDTO =
         shipmentService.deliver(id).toDTO()
 
     @PutMapping("envios/{id}")
