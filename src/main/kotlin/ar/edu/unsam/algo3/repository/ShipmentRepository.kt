@@ -7,19 +7,6 @@ import java.time.LocalDate
 
 @Repository
 class ShipmentRepository: BaseRepository<Shipment>() {
-    override fun filterMatches(text: String): List<Shipment> {
-        val clients = this.entities.filter { it.customer.lowercase().contains(text.trim().lowercase()) }
-        return clients.ifEmpty { searchByTrackingNumber(text)
-        }
-    }
-
-    override fun statusFilter(list: List<Shipment>, status: Enum<*>?): List<Shipment> =
-        list.filter { it.currentStatus() == status || status == null }
-            .sortedBy { it.arrivalDate }
-
-    fun searchByTrackingNumber(text: String): List<Shipment> =
-        this.entities.filter { it.trackingNumber.lowercase().contains(text.trim().lowercase()) }
-
     fun countByStatus(status: ShipmentStatus, today: LocalDate): Int =
         entities.count { it.currentStatus() == status }
 
@@ -34,4 +21,8 @@ class ShipmentRepository: BaseRepository<Shipment>() {
 
     fun existsByCarrier(carrierId: Int): Boolean =
         entities.any { it.carrier?.id == carrierId }
+
+    override fun search(text: String?, status: Enum<*>?): List<Shipment> {
+        return super.search(text, status).sortedBy { it.arrivalDate }
+    }
 }

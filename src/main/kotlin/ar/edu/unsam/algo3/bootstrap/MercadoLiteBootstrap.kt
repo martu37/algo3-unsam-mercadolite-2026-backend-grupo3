@@ -24,10 +24,10 @@ class MercadoLiteBootstrap(
     private lateinit var urbano: Carrier
 
     fun createCarriers(){
-        andreani = Carrier(id = 0, name = "Andreani", phone = "0810-122-1112", coverage = "Nacional")
-        oca = Carrier(id = 0, name = "OCA", phone = "0810-999-6222", coverage = "Nacional")
-        correoArgentino = Carrier(id = 0, name = "Correo Argentino", phone = "0800-267-7287", coverage = "Nacional")
-        urbano = Carrier(id = 0, name = "Urbano", phone = "011-4000-1000", coverage = "AMBA y Litoral")
+        andreani = Carrier(name = "Andreani", phone = "0810-122-1112", coverage = "Nacional")
+        oca = Carrier(name = "OCA", phone = "0810-999-6222", coverage = "Nacional")
+        correoArgentino = Carrier(name = "Correo Argentino", phone = "0800-267-7287", coverage = "Nacional")
+        urbano = Carrier(name = "Urbano", phone = "011-4000-1000", coverage = "AMBA y Litoral")
 
         listOf(
             andreani,
@@ -35,7 +35,6 @@ class MercadoLiteBootstrap(
             correoArgentino,
             urbano,
             Carrier(
-                id = 0,
                 name = "Cruz del Sur",
                 phone = "0810-222-2789",
                 coverage = "Patagonia",
