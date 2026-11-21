@@ -1,10 +1,9 @@
 package ar.edu.unsam.algo3.domain
 
-import ar.edu.unsam.algo3.repository.Identifiable
 import org.uqbar.biblioteca.domain.BusinessException
 import java.time.LocalDate
 
-class Order(override var id: Int = 0) : Identifiable {
+class Order : Identifiable() {
     val trackingNumber: String
         get() = "AR-" + id.toString().padStart(6, '0')
     var customer: String = ""
@@ -71,4 +70,9 @@ class Order(override var id: Int = 0) : Identifiable {
     fun currentStatus(): OrderStatus =
         status
 
+    override fun matchesSearchQuery(query: String): Boolean =
+        customer.lowercase().contains(query.trim().lowercase()) || trackingNumber.lowercase().contains(query.trim().lowercase())
+
+    override fun matchesStatus(status: Enum<*>?): Boolean =
+        status == currentStatus() || status == null
 }
