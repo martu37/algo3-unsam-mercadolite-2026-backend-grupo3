@@ -11,13 +11,13 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@DisplayName("Dado un controller de estados")
+@DisplayName("Dado un controller de envíos")
 
-class ShipmentStatusControllerTest(@Autowired val mockMvc: MockMvc) {
+class ShipmentControllerTest(@Autowired val mockMvc: MockMvc) {
     @Test
     fun `devuelve los tres estados de envio`(){
         mockMvc
-            .perform(MockMvcRequestBuilders.get("/status"))
+            .perform(MockMvcRequestBuilders.get("/envios/estados"))
             .andExpect(MockMvcResultMatchers.status().isOk)
             .andExpect(MockMvcResultMatchers.jsonPath("$.length()").value(3))
     }
@@ -25,7 +25,7 @@ class ShipmentStatusControllerTest(@Autowired val mockMvc: MockMvc) {
     @Test
     fun `cada estado tiene su valor`(){
         mockMvc
-            .perform(MockMvcRequestBuilders.get("/status"))
+            .perform(MockMvcRequestBuilders.get("/envios/estados"))
             .andExpect(MockMvcResultMatchers.jsonPath("$[0].value").value("IN_TRANSIT"))
             .andExpect(MockMvcResultMatchers.jsonPath("$[0].description").value("En camino"))
     }

@@ -1,6 +1,7 @@
 package ar.edu.unsam.algo3.controller
 
 import ar.edu.unsam.algo3.domain.ShipmentStatus
+import ar.edu.unsam.algo3.dto.EstadoDTO
 import ar.edu.unsam.algo3.dto.PageResponse
 import ar.edu.unsam.algo3.dto.ShipmentDTO
 import ar.edu.unsam.algo3.dto.ShipmentInputDTO
@@ -31,6 +32,9 @@ class ShipmentController(private val shipmentService: ShipmentService) {
         @RequestParam(required = false) status: ShipmentStatus?,
     ): PageResponse<ShipmentDTO> =
         shipmentService.page(searchParam, status, page, size).map { it.toDTO() }
+
+    @GetMapping("/envios/estados")
+    fun getStatuses(): List<EstadoDTO> = ShipmentStatus.entries.map { it.toDTO() }
 
 
     @GetMapping("/envios/{id}")
