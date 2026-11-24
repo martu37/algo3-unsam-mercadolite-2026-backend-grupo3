@@ -10,6 +10,7 @@ import org.springframework.test.annotation.DirtiesContext
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers
+import org.springframework.http.MediaType
 import java.time.LocalDate
 
 @SpringBootTest
@@ -18,6 +19,11 @@ import java.time.LocalDate
 @DisplayName("Dado un controller de envíos")
 
 class ShipmentControllerTest(@Autowired val mockMvc: MockMvc) {
+
+    private fun shipmentJson(orderId: Int, carrierId: Int, arrivalDate: LocalDate) = """
+       {"orderId": $orderId,"carrierId": $carrierId, "arrivalDate": "$arrivalDate"} 
+    """
+
     @Test
     fun `devuelve los tres estados de envio`(){
         mockMvc
@@ -77,5 +83,50 @@ class ShipmentControllerTest(@Autowired val mockMvc: MockMvc) {
             .andExpect(MockMvcResultMatchers.status().isOk)
             .andExpect(MockMvcResultMatchers.jsonPath("$.status").value("Entregado"))
             .andExpect(MockMvcResultMatchers.jsonPath("$.deliveredDate").value(deliveredDate))
+    }
+
+    @Test
+    fun `crear un envío desde un pedido pentiende`() {
+        val arrivalDate = LocalDate.now().plusDays(3)
+
+        mockMvc
+            .perform(MockMvcRequestBuilders.get("/pedidos/1"))
+            .andExpect(MockMvcResultMatchers.status().isOk)
+            .andExpect(MockMvcResultMatchers.jsonPath("$.statusDescription").value("Pendiente"))
+
+        mockMvc
+            .perform(MockMvcRequestBuilders.post("/envios")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(shipmentJson(1, 1, arrivalDate))
+            )
+            .andExpect(MockMvcResultMatchers.status().isCreated)
+            .andExpect(MockMvcResultMatchers.jsonPath("$.trackingNumber").value("AR-000001"))
+
+        mockMvc
+            .perform(MockMvcRequestBuilders.get("/pedidos/1"))
+            .andExpect(MockMvcResultMatchers.status().isOk)
+            .andExpect(MockMvcResultMatchers.jsonPath("$.statusDescription").value("Enviado"))
+    }
+
+    @Test
+    fun `no se puede crear un envio que ya fue enviado`() {
+        val arrivalDate = LocalDate.now().plusDays(3)
+
+        mockMvc
+            .perform(MockMvcRequestBuilders.get("/pedidos/7"))
+            .andExpect(MockMvcResultMatchers.status().isOk)
+            .andExpect(MockMvcResultMatchers.jsonPath("$.statusDescription").value("Enviado"))
+
+        mockMvc
+            .perform(MockMvcRequestBuilders.post("/envios")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(shipmentJson(7, 1, arrivalDate))
+            )
+            .andExpect(MockMvcResultMatchers.status().isBadRequest)
+
+        mockMvc
+            .perform(MockMvcRequestBuilders.get("/pedidos/7"))
+            .andExpect(MockMvcResultMatchers.status().isOk)
+            .andExpect(MockMvcResultMatchers.jsonPath("$.statusDescription").value("Enviado"))
     }
 }
