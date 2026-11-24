@@ -26,6 +26,7 @@ class CarrierService (
     }
 
     fun delete(id: Int) {
+        getById(id)
         if (shipmentRepository.existsByCarrier(id)) {
             throw BusinessException("No se puede eliminar un transportista con envíos asignados")
         }

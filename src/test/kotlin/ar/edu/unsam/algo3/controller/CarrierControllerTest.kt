@@ -96,4 +96,22 @@ class CarrierControllerTest(@Autowired val mockMvc: MockMvc) {
             .perform(MockMvcRequestBuilders.get("/transportistas/5"))
             .andExpect(MockMvcResultMatchers.status().isNotFound)
     }
+
+
+    @Test
+    fun `no se puede eliminar un transportista con envios asignados`() {
+        mockMvc
+            .perform(MockMvcRequestBuilders.delete("/transportistas/1"))
+            .andExpect(MockMvcResultMatchers.status().isBadRequest)
+        mockMvc
+            .perform(MockMvcRequestBuilders.get("/transportistas/1"))
+            .andExpect(MockMvcResultMatchers.status().isOk)
+    }
+
+    @Test
+    fun `eliminar un transportista inexistente devuelve not found`() {
+        mockMvc
+            .perform(MockMvcRequestBuilders.delete("/transportistas/99"))
+            .andExpect(MockMvcResultMatchers.status().isNotFound)
+    }
 }
