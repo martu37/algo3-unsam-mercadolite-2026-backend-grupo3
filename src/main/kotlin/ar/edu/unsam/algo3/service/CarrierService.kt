@@ -1,6 +1,9 @@
 package ar.edu.unsam.algo3.service
 
 import ar.edu.unsam.algo3.domain.Carrier
+import ar.edu.unsam.algo3.dto.CarrierDTO
+import ar.edu.unsam.algo3.dto.toCarrier
+import ar.edu.unsam.algo3.dto.toDTO
 import ar.edu.unsam.algo3.repository.CarrierRepository
 import ar.edu.unsam.algo3.repository.ShipmentRepository
 import org.springframework.stereotype.Service
@@ -33,16 +36,25 @@ class CarrierService (
         carrierRepository.delete(id)
     }
 
-    fun update(carrier: Carrier): Carrier{
-        carrier.validate()
+    fun update(carrierDTO: CarrierDTO, id: Int): CarrierDTO{
+        if (carrierDTO.id != 0 && carrierDTO.id != id) {
+            throw BusinessException("Conflicto de datos: El identificador de la URL no coincide con el de la petición")
+        }
+        val carrier = getById(id)
+        val proposedCarrier = carrierDTO.toCarrier()
+        proposedCarrier.validate()
+        carrier.name = proposedCarrier.name
+        carrier.phone = proposedCarrier.phone
+        carrier.coverage = proposedCarrier.coverage
+        carrier.carrierStatus = proposedCarrier.carrierStatus
         carrierRepository.update(carrier)
-        return carrier
+        return carrier.toDTO()
     }
 
-    fun add(carrier: Carrier): Carrier{
-        carrier.validate()
+    fun add(carrierDTO: CarrierDTO): CarrierDTO{
+        val carrier = carrierDTO.toCarrier()
         carrierRepository.add(carrier)
-        return carrier
+        return carrier.toDTO()
     }
 
     fun getById(id: Int): Carrier {

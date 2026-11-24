@@ -1,12 +1,9 @@
 package ar.edu.unsam.algo3.controller
 
-import ar.edu.unsam.algo3.domain.Carrier
 import ar.edu.unsam.algo3.domain.CarrierStatus
 import ar.edu.unsam.algo3.dto.CarrierDTO
 import ar.edu.unsam.algo3.dto.EstadoDTO
-import ar.edu.unsam.algo3.dto.toCarrier
 import ar.edu.unsam.algo3.dto.toDTO
-import ar.edu.unsam.algo3.repository.CarrierRepository
 import ar.edu.unsam.algo3.service.CarrierService
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
@@ -19,8 +16,6 @@ import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestController
-import org.uqbar.biblioteca.domain.BusinessException
-import org.uqbar.biblioteca.domain.NotFoundException
 
 
 @RestController
@@ -55,24 +50,14 @@ class CarrierController(private val carrierService: CarrierService) {
 
     @PostMapping("/transportistas")
     @ResponseStatus(HttpStatus.CREATED)
-    fun createCarrier(@RequestBody carrierDTO: CarrierDTO): CarrierDTO  {
-        val carrier = carrierDTO.toCarrier()
-        val savedCarrier = carrierService.add(carrier)
-        return savedCarrier.toDTO()
-    }
+    fun createCarrier(@RequestBody carrierDTO: CarrierDTO): CarrierDTO  =
+        carrierService.add(carrierDTO)
 
     @PutMapping("/transportistas/{id}")
     fun updateCarrier(
         @PathVariable id: Int,
         @RequestBody carrierDTO: CarrierDTO
-    ): CarrierDTO {
-        if (carrierDTO.id != 0 && carrierDTO.id != id) {
-            throw BusinessException("Conflicto de datos: El identificador de la URL no coincide con el de la petición")
-        }
-        val carrier = carrierDTO.toCarrier()
-        carrier.id = id
-        val updatedCarrier = carrierService.update(carrier)
-        return updatedCarrier.toDTO()
-    }
+    ): CarrierDTO =
+        carrierService.update(carrierDTO, id)
 
 }
