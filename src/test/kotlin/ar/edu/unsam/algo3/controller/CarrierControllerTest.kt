@@ -17,8 +17,13 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers
 @DisplayName("Dado un controller de transportistas")
 class CarrierControllerTest(@Autowired val mockMvc: MockMvc) {
 
-    private fun carrierJson(name: String, status: String = "ACTIVE") = """
-        {"name":"$name","phone":"011-5555-1234","coverage":"Nacional","status":"$status"}
+    private fun carrierJson(
+        name: String,
+        status: String = "ACTIVE",
+        phone: String = "011-5555-1234",
+        coverage: String = "Nacional",
+    ) = """
+        {"name":"$name","phone":"$phone","coverage":"$coverage","status":"$status"}
     """
 
     @Test
@@ -85,6 +90,62 @@ class CarrierControllerTest(@Autowired val mockMvc: MockMvc) {
             .andExpect(MockMvcResultMatchers.status().isOk)
             .andExpect(MockMvcResultMatchers.jsonPath("$.id").value(2))
             .andExpect(MockMvcResultMatchers.jsonPath("$.status").value("INACTIVE"))
+    }
+
+    @Test
+    fun `al editar un transportista sus envios muestran el nombre actualizado`() {
+        mockMvc
+            .perform(
+                MockMvcRequestBuilders.put("/transportistas/1")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(carrierJson("Andreani actualizado", status = "INACTIVE", coverage = "AMBA"))
+            )
+            .andExpect(MockMvcResultMatchers.status().isOk)
+            .andExpect(MockMvcResultMatchers.jsonPath("$.id").value(1))
+            .andExpect(MockMvcResultMatchers.jsonPath("$.name").value("Andreani actualizado"))
+
+        mockMvc
+            .perform(MockMvcRequestBuilders.get("/transportistas/1"))
+            .andExpect(MockMvcResultMatchers.status().isOk)
+            .andExpect(MockMvcResultMatchers.jsonPath("$.name").value("Andreani actualizado"))
+            .andExpect(MockMvcResultMatchers.jsonPath("$.phone").value("011-5555-1234"))
+            .andExpect(MockMvcResultMatchers.jsonPath("$.coverage").value("AMBA"))
+            .andExpect(MockMvcResultMatchers.jsonPath("$.status").value("INACTIVE"))
+
+        mockMvc
+            .perform(MockMvcRequestBuilders.get("/envios/1"))
+            .andExpect(MockMvcResultMatchers.status().isOk)
+            .andExpect(MockMvcResultMatchers.jsonPath("$.carrierId").value(1))
+            .andExpect(MockMvcResultMatchers.jsonPath("$.carrierName").value("Andreani actualizado"))
+
+        mockMvc
+            .perform(MockMvcRequestBuilders.get("/envios/4"))
+            .andExpect(MockMvcResultMatchers.status().isOk)
+            .andExpect(MockMvcResultMatchers.jsonPath("$.carrierName").value("Andreani actualizado"))
+    }
+
+    @Test
+    fun `una edicion rechazada no modifica el transportista ni sus envios`() {
+        mockMvc
+            .perform(
+                MockMvcRequestBuilders.put("/transportistas/1")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(carrierJson("Nombre rechazado", status = "INACTIVE", phone = "abc", coverage = "AMBA"))
+            )
+            .andExpect(MockMvcResultMatchers.status().isBadRequest)
+
+        mockMvc
+            .perform(MockMvcRequestBuilders.get("/transportistas/1"))
+            .andExpect(MockMvcResultMatchers.status().isOk)
+            .andExpect(MockMvcResultMatchers.jsonPath("$.name").value("Andreani"))
+            .andExpect(MockMvcResultMatchers.jsonPath("$.phone").value("0810-122-1112"))
+            .andExpect(MockMvcResultMatchers.jsonPath("$.coverage").value("Nacional"))
+            .andExpect(MockMvcResultMatchers.jsonPath("$.status").value("ACTIVE"))
+
+        mockMvc
+            .perform(MockMvcRequestBuilders.get("/envios/1"))
+            .andExpect(MockMvcResultMatchers.status().isOk)
+            .andExpect(MockMvcResultMatchers.jsonPath("$.carrierName").value("Andreani"))
     }
 
     @Test
